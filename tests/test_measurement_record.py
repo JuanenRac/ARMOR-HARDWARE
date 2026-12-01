@@ -76,6 +76,11 @@ class RecordTests(Folder):
         path.write_text("item,result\nx,passed\n", encoding="utf-8")
         self.assertIn("are missing", check.record_problems(path)[0])
 
+    def test_a_file_saved_in_another_encoding_is_reported_not_a_crash(self):
+        path = self.root / "docs" / "records" / "latin.csv"
+        path.write_bytes((",".join(COLUMNS) + "\ncámara\n").encode("cp1252"))
+        self.assertIn("not UTF-8", check.record_problems(path)[0])
+
 
 class MatrixTests(Folder):
     def mark(self, status: str) -> None:

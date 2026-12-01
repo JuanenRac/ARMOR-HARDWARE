@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A measurement record saved in another encoding is reported** (`MEASUREMENT_RECORD=FAIL` with what to do) instead of ending the check with an unhandled error.
 ## [0.3.1] - Slicer projects tied to their sources and checks of the measurement record
 
 - **The slicer projects of the radar enclosure agree with their source again:** both were made before the cable hole became that of a PG9 gland; their meshes are the current pieces (the hole of the base is 15.6 mm, not 15), the settings and the position on the plate are untouched, and the account number the slicer had saved in them is gone.

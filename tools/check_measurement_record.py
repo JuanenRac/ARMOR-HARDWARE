@@ -28,12 +28,17 @@ NOT_TESTED = "not tested"
 
 
 def read_record(path: Path) -> tuple[list[dict[str, str]], list[str]]:
-    with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
-        missing = [column for column in COLUMNS if column not in (reader.fieldnames or [])]
-        if missing:
-            return [], [f"{path.name}: the columns {', '.join(missing)} are missing"]
-        return [{key: (value or "").strip() for key, value in row.items() if key in COLUMNS} for row in reader], []
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            missing = [column for column in COLUMNS if column not in (reader.fieldnames or [])]
+            if missing:
+                return [], [f"{path.name}: the columns {', '.join(missing)} are missing"]
+            return [{key: (value or "").strip() for key, value in row.items() if key in COLUMNS} for row in reader], []
+    except UnicodeDecodeError:   # a spreadsheet often saves in the code page of the computer
+        return [], [f"{path.name}: the file is not UTF-8; save it again as CSV UTF-8"]
+    except csv.Error as problem:
+        return [], [f"{path.name}: the file cannot be read as CSV ({problem})"]
 
 
 def record_problems(path: Path) -> list[str]:
