@@ -7,7 +7,7 @@
 A line with a result is a record only with a date, an instrument, a value, a unit and a piece of evidence that exists next to the file (docs/MEASUREMENT_RECORD.md). A line
 without a result is a line not measured yet. Nothing has been measured today.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 """
 from __future__ import annotations
 

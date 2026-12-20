@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The measurement record template has a line for every row of the bench acceptance matrix, and is the file the generator writes."""
 from __future__ import annotations
 

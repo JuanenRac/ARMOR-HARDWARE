@@ -1,6 +1,6 @@
 """ARMOR-HARDWARE - the presets of the box as the documents state them, against the presets of the model source: every README of the eight languages quotes the same sizes as
 node_box.scad, the export lists exactly the pieces the source offers, and the sizes of the presets are consistent with each other. No OpenSCAD is needed.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later."""
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later."""
 from __future__ import annotations
 
 import re

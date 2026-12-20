@@ -1,3 +1,5 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+# GPL-3.0-or-later - see LICENSE
 """The command of the pin table (tools/pinout.py): its arguments, the files it writes and checks, and the message when the firmware tables are not next to the repository. The tables of
 the firmware are replaced by a stand-in (the table itself is the work of test_pinout.py), so these tests need no other repository."""
 from __future__ import annotations

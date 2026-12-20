@@ -1,3 +1,9 @@
+<!-- =============================================================================
+ARMOR-HARDWARE
+Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+CERN-OHL-S-2.0 - see LICENSE
+============================================================================= -->
+
 <p align="center">
   <img src="images/ARMOR_BANNER.svg" alt="Banner di ARMOR-HARDWARE" width="100%">
 </p>

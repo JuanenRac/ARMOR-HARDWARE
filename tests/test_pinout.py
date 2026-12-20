@@ -1,6 +1,6 @@
 """ARMOR-HARDWARE - the table of the pins (docs/PINOUT.md) against the tables the firmware is built with: the document is made from the shared headers of ARMOR-COMMON and
 this test fails when it is not what they give, and checks the rules the table must keep (nothing offered twice on a board, nothing reserved used as a default).
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later."""
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later."""
 from __future__ import annotations
 
 import os
