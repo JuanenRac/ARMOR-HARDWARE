@@ -1,5 +1,5 @@
 """ARMOR-HARDWARE - a geometric model of the distance between each radar holder and the front cover of the radar enclosure, worked out from the numbers of the source.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 OpenSCAD is not needed: the model takes the positions, the azimuths, the tilts and the thickness of the cover from `scad/node_enclosure_radar.scad` and computes, with plain geometry,
 how far the front face of each holder (taken as the antenna plane) is from the inner face of the cover and how far from parallel it is. It is a model, not a measurement: the real

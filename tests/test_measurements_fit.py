@@ -1,5 +1,5 @@
 """ARMOR-HARDWARE - checks of the real calliper measurements against the source of the enclosures, and a model with made-up numbers that shows the checks work.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 tests/data/measurements.json holds what is measured on the real parts; a value of null is not measured yet and its check passes. The synthetic cases below use invented numbers to prove the
 rules (a hole pitch the posts do not match, a stack too tall for the box) fail when they should: they are not measurements and they say nothing about the real board.

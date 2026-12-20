@@ -7,7 +7,7 @@
 The firmware keeps its pins in two shared headers of ARMOR-COMMON (`firmware_base/core/board_s3.hpp`: which GPIO exists and what each one is, and the default pins of the ten serial
 ports; `firmware_base/core/base_board.hpp`: the Zigbee radio, the relays and the analog inputs of the base board). This script reads them (it does not compile them) and writes the
 table a person wiring a box reads, so the document can never disagree with the code. The ARMOR-COMMON checkout is looked for next to this repository, or at ARMOR_COMMON_DIR.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 """
 from __future__ import annotations
 

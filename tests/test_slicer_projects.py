@@ -1,5 +1,5 @@
 """ARMOR-HARDWARE - the slicer projects of the radar enclosure agree with the source they were made from.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 Everything here is read from files; OpenSCAD is not needed. Nothing has been printed or measured.
 """

@@ -8,7 +8,7 @@ A slicer project is the file somebody sends to a printer, so it must not stay be
 SHA-256 of every source of that piece (line endings do not count). The settings, the plate and the position of the part are those saved in the slicer and are not touched; only
 the triangles are replaced, and only when the new piece has the same envelope (a piece that grew must be placed again in the slicer by hand). Nothing here has been printed.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 """
 from __future__ import annotations
 

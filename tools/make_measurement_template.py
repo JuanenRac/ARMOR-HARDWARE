@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARMOR-HARDWARE - the measurement record template: one line per row of the bench acceptance matrix.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
     python tools/make_measurement_template.py            # write docs/measurement_record_template.csv
     python tools/make_measurement_template.py --check    # fail when the file is out of date with docs/BENCH_ACCEPTANCE.md

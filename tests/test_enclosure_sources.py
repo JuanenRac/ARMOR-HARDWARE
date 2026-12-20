@@ -1,6 +1,6 @@
 """ARMOR-HARDWARE - checks of the enclosure sources and of the model files that need no OpenSCAD: the delimiters of the sources, the presets of the box re-checked by hand,
 the model files in the repository (STL, AMF, 3MF) well formed and agreeing with each other and with the source, and the numbers the documents quote.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later."""
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later."""
 from __future__ import annotations
 
 import math

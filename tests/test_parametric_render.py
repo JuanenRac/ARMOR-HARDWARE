@@ -1,7 +1,7 @@
 """ARMOR-HARDWARE - parametric checks of the box of the nodes, rendered by OpenSCAD: the size of every piece of every preset follows the numbers of the source, a change of a
 shared parameter changes the piece the way it should, and the asserts of the source refuse what would make a print useless. The evidence is the simulator (a render), not a
 print: the pieces have not been printed or measured. The tests are skipped where OpenSCAD is not installed; the CI installs it.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later."""
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later."""
 from __future__ import annotations
 
 import re

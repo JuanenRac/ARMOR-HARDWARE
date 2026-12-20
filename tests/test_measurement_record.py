@@ -1,5 +1,5 @@
 """ARMOR-HARDWARE - a filled measurement record and the matrix are checked before any real measurement exists.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 The records written here are made up to try the rules; they are not measurements.
 """

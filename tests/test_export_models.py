@@ -1,6 +1,6 @@
 """ARMOR-HARDWARE - the export of every piece as its own model file (tools/export_models.py), checked without OpenSCAD: which pieces there are, that each one names a switch its source
 really has, how the command is built, and that the model files are made and not kept in the repository.
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later."""
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later."""
 from __future__ import annotations
 
 import io
