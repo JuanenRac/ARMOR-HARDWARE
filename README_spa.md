@@ -27,7 +27,7 @@ CERN-OHL-S-2.0 - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 o posterior">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
   <img src="https://img.shields.io/badge/Tests-129%20passing-2ea44f.svg" alt="Pruebas">
-  <img src="https://img.shields.io/badge/Version-0.3.2-0f6cbd.svg" alt="Versión">
+  <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Versión">
   <img src="https://img.shields.io/badge/Maturity-functional-00E5FF.svg" alt="Madurez">
 </p>
 
@@ -41,7 +41,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 | | |
 |---|---|
-| Versión | `0.3.2` |
+| Versión | `0.3.3` |
 | Madurez | Funcional |
 | Función | Cajas, electrónica y la matriz de aceptación en banco (familia: Hardware, padre: ARMOR-NODE-RADAR) |
 | Tecnología | OpenSCAD 2021.01+ (CAD), Python 3.11+ (comprobaciones) |
