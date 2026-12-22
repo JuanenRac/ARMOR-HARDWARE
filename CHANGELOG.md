@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 
 - **The pin table reads a "not equal" condition:** `tools/pinout.py` refused any condition of the firmware header written with `!=` (it took the `!` for something to run and stopped with "cannot read the condition"), so one such rule in the header would have broken the table. A stray `!` is still refused.
 
+- **A model export that hangs or cannot start no longer ends the whole export in a traceback:** `tools/export_models.py` now counts an OpenSCAD run that goes over the time limit, or a program that cannot be started, as a failure of that piece, goes on with the others and still prints the `EXPORT_MODELS=` summary and exits with 1.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.

@@ -75,8 +75,14 @@ def main(argv: list[str] | None = None) -> int:
     failed = 0
     for piece in chosen:
         for fmt in FORMATS:
-            done = subprocess.run(command(piece, fmt, options.out, openscad), capture_output=True, text=True, check=False, timeout=600)
             target = options.out / f"{piece.name}.{fmt}"
+            try:
+                done = subprocess.run(command(piece, fmt, options.out, openscad), capture_output=True, text=True, check=False, timeout=600)
+            except (subprocess.TimeoutExpired, OSError) as error:
+                # one piece that hangs or cannot be started fails that piece; the others are still exported and the summary is still printed
+                failed += 1
+                print(f"FAIL {piece.name}.{fmt}: {type(error).__name__}: {str(error)[-250:]}", file=sys.stderr)
+                continue
             if done.returncode != 0 or not target.is_file() or target.stat().st_size == 0:
                 failed += 1
                 print(f"FAIL {piece.name}.{fmt}: {done.stderr.strip()[-300:]}", file=sys.stderr)

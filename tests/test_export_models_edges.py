@@ -168,6 +168,26 @@ class ExportEdgeTests(unittest.TestCase):
         _code, _out, err, _run, _made = self.export(bad, ["--piece", "node_box_solar_box"])
         self.assertTrue(err.startswith("FAIL node_box_solar_box.stl:"))
 
+    def test_a_run_that_hangs_fails_its_piece_and_the_others_are_still_exported(self):
+        def hangs_first(command, **kwargs):
+            if "node_box_solar_box.stl" in command[command.index("-o") + 1]:
+                raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+            return good_run(command)
+        code, out, err, run, _made = self.export(hangs_first, ["--piece", "node_box_solar_box", "--piece", "node_box_solar_lid"])
+        self.assertEqual(code, 1)
+        self.assertEqual(run.call_count, 4)
+        self.assertIn("FAIL node_box_solar_box.stl: TimeoutExpired", err)
+        self.assertIn("ok node_box_solar_lid.stl", out)
+        self.assertIn("EXPORT_MODELS=FAIL 2 pieces, 2 formats, 1 failed", out)
+
+    def test_a_program_that_cannot_be_started_fails_its_piece_and_does_not_end_in_a_traceback(self):
+        def cannot_start(command, **_kwargs):
+            raise PermissionError("not allowed")
+        code, out, err, _run, _made = self.export(cannot_start, ["--piece", "node_box_solar_box"])
+        self.assertEqual(code, 1)
+        self.assertIn("PermissionError: not allowed", err)
+        self.assertIn("2 failed", out)
+
     def test_the_size_of_each_model_file_is_printed(self):
         _code, out, _err, _run, _made = self.export(good_run, ["--piece", "node_box_solar_box"])
         self.assertIn("ok node_box_solar_box.stl (5 bytes)", out)
