@@ -17,8 +17,6 @@ All notable changes to this project are documented here.
 
 - **The CI workflow tries a failed clone of the sibling repositories again:** the step that fetches the repositories the tests compare against retries each `git clone` and `git fetch` up to three times, with a longer pause each time, before the job fails, as the shared workflow template of ARMOR-COMMON now does. The workflow file is the one the template generates. No change to the firmware or the tests; nothing tried on a board.
 
-- The READMEs state the current number of tests (200).
-
 - The name and e-mail of the author are now in the file headers and at the start of the README.
 
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
