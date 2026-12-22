@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The test count in the READMEs matches the tests that run now.
+
 ## [0.3.3] - Pin table and model export faults, more limit tests
 ### Added
 
