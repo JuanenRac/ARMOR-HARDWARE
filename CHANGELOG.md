@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **The CI workflow tries a failed clone of the sibling repositories again:** the step that fetches the repositories the tests compare against retries each `git clone` and `git fetch` up to three times, with a longer pause each time, before the job fails, as the shared workflow template of ARMOR-COMMON now does. The workflow file is the one the template generates. No change to the firmware or the tests; nothing tried on a board.
+
 ### Added
 
 - **Tests of the limits and faults of the pin table and of the model export:** the first and the last GPIO, a rule exact at both ends of its range, a condition that is refused or broken, a header with the line endings of Windows, a base board list that is missing or has a word that is not a number, a model file that is empty or was not written, the end of a long error, a piece asked for twice or together with an unknown one, and both scripts run as programs. They need neither OpenSCAD nor the other repositories. The lines and the branches of `tools/pinout.py` and `tools/export_models.py` are covered up to one branch that cannot be reached. Nothing has been checked on hardware.
