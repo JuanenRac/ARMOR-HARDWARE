@@ -65,6 +65,15 @@ class ConditionEdgeTests(unittest.TestCase):
         self.assertFalse(pinout.condition("gpio < 26", 26, True))
         self.assertFalse(pinout.condition("gpio > 32", 32, True))
 
+    def test_not_equal_is_read_and_is_not_taken_for_a_negation(self):
+        self.assertTrue(pinout.condition("gpio != 5", 6, True))
+        self.assertFalse(pinout.condition("gpio != 5", 5, True))
+        self.assertTrue(pinout.condition("gpio != 5 && !kHasEthernet", 6, False))
+
+    def test_a_stray_exclamation_mark_is_still_refused(self):
+        with self.assertRaises((ValueError, SyntaxError)):
+            pinout.condition("gpio !", 1, True)
+
     def test_the_words_true_and_false_and_a_negation_of_them(self):
         self.assertTrue(pinout.condition("true", 0, True))
         self.assertFalse(pinout.condition("false", 0, True))

@@ -49,7 +49,7 @@ def condition(expression: str, gpio: int, has_ethernet: bool) -> bool:
     """A condition of board_s3.hpp (comparisons of `gpio` joined by && and ||) evaluated for one pin."""
     python = re.sub(r"!(?!=)", " not ", expression.replace("&&", " and ").replace("||", " or "))
     names = {"true": True, "false": False, "gpio": gpio, "kFirstGpio": FIRST_GPIO, "kLastGpio": LAST_GPIO, "kHasEthernet": has_ethernet}
-    if re.search(r"[^\w\s<>=()+\-]", re.sub(r"\b(and|or|not)\b", "", python)):
+    if re.search(r"[^\w\s<>=!()+\-]", re.sub(r"\b(and|or|not)\b", "", python)):
         raise ValueError(f"cannot read the condition {expression!r}")
     return bool(eval(python, {"__builtins__": {}}, names))  # noqa: S307 - the text is a comparison of numbers read from our own header, checked above
 
