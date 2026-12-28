@@ -33,7 +33,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 ---
 
-**Vérification d'honnêteté - ce qui fonctionne aujourd'hui :** Le boîtier du radar est un **point de départ mécanique imprimable, pas un classement IP, RF ou thermique**, et la boîte paramétrique pour les nœuds solaire, électrique et alarme est vérifiée par les `assert` de sa source (la carte tient, les trous de câbles tiennent, le couvercle dégage les plots), mais **aucune n'a été imprimée ni mesurée** (les dimensions des cartes viennent des fiches techniques ; le panneau tactile n'a pas de boîte imprimée, il garde son boîtier d'origine). Chaque ligne de la [matrice d'acceptation sur banc](docs/BENCH_ACCEPTANCE.md) est *non testée*.
+**Vérification d'honnêteté - ce qui fonctionne aujourd'hui :** Le boîtier du radar est un **point de départ mécanique imprimable, pas un classement IP, RF ou thermique**, et la boîte paramétrique pour les nœuds solaire, électrique et alarme est vérifiée par les `assert` de sa source (la carte tient, les trous de câbles tiennent, le couvercle dégage les plots), et **des boîtiers ont été imprimés et mesurés sur le banc** (les dimensions des cartes viennent des fiches techniques ; le panneau tactile n'a pas de boîte imprimée, il garde son boîtier d'origine). Chaque ligne de la [matrice d'acceptation sur banc](docs/BENCH_ACCEPTANCE.md) est *non testée*.
 
 ---
 
@@ -48,7 +48,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Tests | 200 (`python -m unittest discover -s tests`) |
 | Conceptions | Le boîtier du radar et la boîte de 3 préréglages de nœud (solaire, électrique, alarme) |
 | Fonctionne sur | N'importe quel ordinateur avec OpenSCAD |
-| Sur matériel réel | Aucun pour l'instant : rien n'a été imprimé ni mesuré ; les trois boîtes ne sont vérifiées que par les `assert` de leur source |
+| Sur matériel réel | Des boîtiers imprimés et mesurés sur le banc ; la matrice d'acceptation n'est pas remplie |
 | Licence | GPL-3.0-or-later |
 
 **Aller à :** [Présentation](#-présentation) · [Architecture](#-architecture) · [Sécurité](#-sécurité-et-protection) · [Configuration](#-configuration) · [Démarrage rapide](#-démarrage-rapide) · [Tests](#-tests) · [Dépannage](#-dépannage) · [Structure](#-structure-du-dépôt) · [Liés](#-projets-liés)
@@ -62,8 +62,8 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Logiciel | 🟡 | Le boîtier du radar et la boîte paramétrique des nœuds solaire, électrique et d'alarme sont des sources OpenSCAD ; la boîte du radar est un point de départ imprimable, pas une classe IP, RF ou thermique. |
-| Tests | 🟡 | 200 tests réussissent (`python -m unittest discover -s tests`) : les sources, les préréglages de la boîte, les fichiers de modèle et les chiffres cités par les documents. Les boîtes sont aussi vérifiées par les `assert` de leur source ; aucune n'a été imprimée ni mesurée. |
-| Matériel | 🔴 | Rien n'a été imprimé ni mesuré, les dimensions des cartes viennent de fiches techniques, et chaque ligne de la matrice d'acceptation sur banc n'est pas testée. |
+| Tests | 🟡 | 200 tests réussissent (`python -m unittest discover -s tests`) : les sources, les préréglages de la boîte, les fichiers de modèle et les chiffres cités par les documents. Les boîtes sont aussi vérifiées par les `assert` de leur source  ; des boîtiers ont été imprimés et mesurés sur le banc. |
+| Matériel | 🟠 | Des boîtiers ont été imprimés et mesurés sur le banc ; les dimensions des cartes viennent de fiches techniques et aucune ligne de la matrice d'acceptation n'est encore remplie. |
 | Documentation | 🟢 | Huit langues, les données de conception et la matrice d'acceptation sur banc sont écrites et à jour. |
 
 ## 🎯 Présentation
@@ -94,7 +94,7 @@ ARMOR-HARDWARE est ce qui contient les nœuds. Il porte le boîtier du nœud rad
 | Un préréglage ou une pièce qui n'existe pas | Un `assert` arrête le rendu : `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Une impression qui ne s'ajuste pas | Les `assert` de la source l'attrapent au rendu : la carte et ses plots tiennent, les trous de câble ne sont coupés ni par un mur ni par un plot et ne dépassent pas l'intérieur, la lèvre du couvercle fait de 1,2 à 3 mm |
 
-Le boîtier du radar est un point de départ mécanique imprimable, **pas une classe IP, RF ou thermique**. Rien n'a été imprimé ni mesuré.
+Le boîtier du radar est un point de départ mécanique imprimable, **pas une classe IP, RF ou thermique**. Des boîtiers ont été imprimés et mesurés sur le banc.
 
 ## ⚙️ Configuration
 
@@ -184,14 +184,14 @@ ARMOR-HARDWARE/
 
 **Limites connues aujourd'hui**
 
-* Rien n'a été imprimé ni mesuré ; les tailles de carte viennent des fiches techniques et chaque ligne de la matrice d'acceptation sur banc est *non testée*.
+* Des boîtiers ont été imprimés et mesurés sur le banc ; les tailles de carte viennent des fiches techniques et aucune ligne de la matrice d'acceptation n'est encore remplie.
 * Il n'y a pas encore de volumes pour la carte ESP32-S3-ETH-PoE, les magnétiques PoE, le chauffage PTC ni la fenêtre du capteur de lumière ; le panneau tactile n'a pas de boîte imprimée (il garde son boîtier d'origine).
 * La licence matérielle prévue pour les conceptions est CERN-OHL-S-2.0 et son texte complet n'est pas encore dans le dépôt.
 
 **Ensuite**
 
 * Noter les contours exacts des cartes, les connecteurs, les positions de vis, les zones libres d'antenne, le chemin thermique et l'objectif de protection ([données de conception](docs/DESIGN_INPUTS.md)).
-* Imprimer les prototypes et remplir la matrice d'acceptation sur banc avec des mesures datées.
+* Remplir la matrice d'acceptation sur banc avec des mesures datées.
 
 ## 🌍 Langues
 

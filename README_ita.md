@@ -33,7 +33,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 ---
 
-**Controllo di onestà - cosa funziona oggi:** L'involucro del radar è un **punto di partenza meccanico stampabile, non una classificazione IP, RF o termica**, e la scatola parametrica per i nodi solare, elettrico e allarme è verificata dagli `assert` del suo sorgente (la scheda ci sta, i fori dei cavi ci stanno, il coperchio libera le colonnine), ma **nessuna è stata stampata né misurata** (le dimensioni delle schede vengono dai datasheet; il pannello touch non ha una scatola stampata, mantiene il suo involucro di fabbrica). Ogni riga della [matrice di accettazione al banco](docs/BENCH_ACCEPTANCE.md) è *non provata*.
+**Controllo di onestà - cosa funziona oggi:** L'involucro del radar è un **punto di partenza meccanico stampabile, non una classificazione IP, RF o termica**, e la scatola parametrica per i nodi solare, elettrico e allarme è verificata dagli `assert` del suo sorgente (la scheda ci sta, i fori dei cavi ci stanno, il coperchio libera le colonnine), e **al banco sono state stampate e misurate delle scatole** (le dimensioni delle schede vengono dai datasheet; il pannello touch non ha una scatola stampata, mantiene il suo involucro di fabbrica). Ogni riga della [matrice di accettazione al banco](docs/BENCH_ACCEPTANCE.md) è *non provata*.
 
 ---
 
@@ -48,7 +48,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Test | 200 (`python -m unittest discover -s tests`) |
 | Progetti | L'involucro del radar e la scatola di 3 preset di nodo (solare, elettrico, allarme) |
 | Gira su | Qualsiasi computer con OpenSCAD |
-| Su hardware reale | Ancora nessuno: nulla è stato stampato né misurato; le tre scatole sono verificate solo dagli `assert` del sorgente |
+| Su hardware reale | Scatole stampate e misurate al banco; la matrice di accettazione non è compilata |
 | Licenza | GPL-3.0-or-later |
 
 **Vai a:** [Panoramica](#-panoramica) · [Architettura](#-architettura) · [Sicurezza](#-sicurezza-e-protezione) · [Configurazione](#-configurazione) · [Avvio rapido](#-avvio-rapido) · [Test](#-test) · [Problemi](#-risoluzione-dei-problemi) · [Struttura](#-struttura-del-repository) · [Correlati](#-progetti-correlati)
@@ -62,8 +62,8 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Software | 🟡 | L'involucro del radar e la scatola parametrica dei nodi solare, elettrico e d'allarme sono sorgenti OpenSCAD; la scatola del radar è un punto di partenza stampabile, non una classificazione IP, RF o termica. |
-| Test | 🟡 | 200 test passano (`python -m unittest discover -s tests`): i sorgenti, i preset della scatola, i file di modello e i numeri citati dai documenti. Le scatole sono verificate anche dagli `assert` del loro sorgente; nessuna è stata stampata né misurata. |
-| Hardware | 🔴 | Nulla è stato stampato né misurato, le dimensioni delle schede vengono dai datasheet e ogni riga della matrice di accettazione al banco non è testata. |
+| Test | 🟡 | 200 test passano (`python -m unittest discover -s tests`): i sorgenti, i preset della scatola, i file di modello e i numeri citati dai documenti. Le scatole sono verificate anche dagli `assert` del loro sorgente; al banco sono state stampate e misurate delle scatole. |
+| Hardware | 🟠 | Scatole stampate e misurate al banco; le dimensioni delle schede vengono dai datasheet e nessuna riga della matrice di accettazione è ancora compilata. |
 | Documentazione | 🟢 | Otto lingue, i dati di progetto e la matrice di accettazione al banco sono scritti e aggiornati. |
 
 ## 🎯 Panoramica
@@ -94,7 +94,7 @@ ARMOR-HARDWARE è ciò che contiene i nodi. Porta l'involucro del nodo radar, la
 | Un preset o un pezzo che non esiste | Un `assert` ferma il rendering: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Una stampa che non combacia | Gli `assert` del sorgente lo intercettano al rendering: la scheda e i suoi supporti ci stanno, i fori dei cavi non sono tagliati da una parete o un supporto né più alti dell'interno, il labbro del coperchio è tra 1,2 e 3 mm |
 
-L'involucro del radar è un punto di partenza meccanico stampabile, **non una classificazione IP, RF o termica**. Nulla è stato stampato né misurato.
+L'involucro del radar è un punto di partenza meccanico stampabile, **non una classificazione IP, RF o termica**. Al banco sono state stampate e misurate delle scatole.
 
 ## ⚙️ Configurazione
 
@@ -184,14 +184,14 @@ ARMOR-HARDWARE/
 
 **Limiti noti oggi**
 
-* Nulla è stato stampato né misurato; le dimensioni delle schede vengono dai datasheet e ogni riga della matrice di accettazione al banco è *non testata*.
+* Scatole stampate e misurate al banco; le dimensioni delle schede vengono dai datasheet e nessuna riga della matrice di accettazione è ancora compilata.
 * Non ci sono ancora volumi per la scheda ESP32-S3-ETH-PoE, i magnetici PoE, il riscaldatore PTC né la finestra del sensore di luce; il pannello touch non ha una scatola stampata (conserva l'involucro di fabbrica).
 * La licenza hardware prevista per i progetti è CERN-OHL-S-2.0 e il suo testo completo non è ancora nel repository.
 
 **Prossimi passi**
 
 * Registrare i contorni esatti delle schede, i connettori, le posizioni delle viti, le zone libere dell'antenna, il percorso termico e l'obiettivo di protezione ([dati di progetto](docs/DESIGN_INPUTS.md)).
-* Stampare i prototipi e compilare la matrice di accettazione al banco con misure datate.
+* Compilare la matrice di accettazione al banco con misure datate.
 
 ## 🌍 Lingue
 

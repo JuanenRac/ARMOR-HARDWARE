@@ -33,7 +33,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 ---
 
-**Comprobación de honestidad - qué funciona hoy:** La carcasa del radar es un **punto de partida mecánico imprimible, no una clasificación IP, RF ni térmica**, y la caja paramétrica para los nodos solar, eléctrico y de alarma está comprobada por los `assert` de su fuente (la placa cabe, los agujeros de cables caben, la tapa libra los postes), pero **ninguna se ha imprimido ni medido** (los tamaños de las placas salen de las hojas de datos; el panel táctil no tiene caja impresa, conserva su carcasa de fábrica). Cada fila de la [matriz de aceptación en banco](docs/BENCH_ACCEPTANCE.md) está *sin probar*.
+**Comprobación de honestidad - qué funciona hoy:** La carcasa del radar es un **punto de partida mecánico imprimible, no una clasificación IP, RF ni térmica**, y la caja paramétrica para los nodos solar, eléctrico y de alarma está comprobada por los `assert` de su fuente (la placa cabe, los agujeros de cables caben, la tapa libra los postes), y **se han impreso y medido cajas en el banco** (los tamaños de las placas salen de las hojas de datos; el panel táctil no tiene caja impresa, conserva su carcasa de fábrica). Cada fila de la [matriz de aceptación en banco](docs/BENCH_ACCEPTANCE.md) está *sin probar*.
 
 ---
 
@@ -48,7 +48,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Pruebas | 200 (`python -m unittest discover -s tests`) |
 | Diseños | La caja del radar y la caja de 3 presets de nodo (solar, eléctrico, alarma) |
 | Funciona en | Cualquier ordenador con OpenSCAD |
-| En hardware real | Ninguno todavía: nada se ha impreso ni medido; las tres cajas solo las comprueban los `assert` de su fuente |
+| En hardware real | Cajas impresas y medidas en el banco; la matriz de aceptación no está rellenada |
 | Licencia | GPL-3.0-or-later |
 
 **Ir a:** [Resumen](#-resumen) · [Arquitectura](#-arquitectura) · [Seguridad](#-seguridad-y-protección) · [Configuración](#-configuración) · [Inicio rápido](#-inicio-rápido) · [Pruebas](#-pruebas) · [Problemas](#-resolución-de-problemas) · [Estructura](#-estructura-del-repositorio) · [Relacionados](#-proyectos-relacionados)
@@ -62,8 +62,8 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Software | 🟡 | La carcasa del radar y la caja paramétrica de los nodos solar, eléctrico y de alarma son fuentes de OpenSCAD; la caja del radar es un punto de partida imprimible, no una clasificación IP, RF ni térmica. |
-| Pruebas | 🟡 | Pasan 200 pruebas (`python -m unittest discover -s tests`): las fuentes, los presets de la caja, los ficheros de modelo y las cifras que citan los documentos. Las cajas también las comprueban los `assert` de su fuente; ninguna se ha impreso ni medido. |
-| Hardware | 🔴 | Nada se ha impreso ni medido, las medidas de las placas salen de hojas de datos, y cada fila de la matriz de aceptación en banco está sin probar. |
+| Pruebas | 🟡 | Pasan 200 pruebas (`python -m unittest discover -s tests`): las fuentes, los presets de la caja, los ficheros de modelo y las cifras que citan los documentos. Las cajas también las comprueban los `assert` de su fuente; se han impreso y medido cajas en el banco. |
+| Hardware | 🟠 | Se han impreso y medido cajas en el banco; las medidas de las placas salen de hojas de datos y ninguna fila de la matriz de aceptación está rellenada todavía. |
 | Documentación | 🟢 | Ocho idiomas, los datos de diseño y la matriz de aceptación en banco están escritos y al día. |
 
 ## 🎯 Resumen
@@ -94,7 +94,7 @@ ARMOR-HARDWARE es lo que contiene a los nodos. Lleva la carcasa del nodo radar, 
 | Un preset o una pieza que no existe | Un `assert` detiene el renderizado: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Una impresión que no encaja | Los `assert` de la fuente lo detectan al renderizar: la placa y sus postes caben, los agujeros de cable no los corta una pared o poste ni son más altos que el interior, el labio de la tapa mide de 1,2 a 3 mm |
 
-La caja del radar es un punto de partida mecánico imprimible, **no una clasificación IP, RF ni térmica**. Nada se ha impreso ni medido.
+La caja del radar es un punto de partida mecánico imprimible, **no una clasificación IP, RF ni térmica**. Se han impreso y medido cajas en el banco.
 
 ## ⚙️ Configuración
 
@@ -184,14 +184,14 @@ ARMOR-HARDWARE/
 
 **Límites conocidos hoy**
 
-* Nada se ha impreso ni medido; los tamaños de placa salen de hojas de datos y cada fila de la matriz de aceptación en banco está *sin probar*.
+* Se han impreso y medido cajas en el banco; los tamaños de placa salen de hojas de datos y ninguna fila de la matriz de aceptación está rellenada todavía.
 * Aún no hay volúmenes para la placa ESP32-S3-ETH-PoE, las magnéticas PoE, el calefactor PTC ni la ventana del sensor de luz; el panel táctil no tiene caja impresa (conserva su carcasa de fábrica).
 * La licencia de hardware prevista para los diseños es CERN-OHL-S-2.0 y su texto completo aún no está en el repositorio.
 
 **Lo siguiente**
 
 * Anotar los contornos exactos de placa, conectores, posiciones de tornillos, zonas libres de antena, el camino térmico y el objetivo de protección ([entradas de diseño](docs/DESIGN_INPUTS.md)).
-* Imprimir los prototipos y rellenar la matriz de aceptación en banco con mediciones fechadas.
+* Rellenar la matriz de aceptación en banco con medidas fechadas.
 
 ## 🌍 Idiomas
 

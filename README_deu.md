@@ -33,7 +33,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 ---
 
-**Ehrlichkeitsprüfung - was heute läuft:** Das Radargehäuse ist ein **druckbarer mechanischer Ausgangspunkt, keine IP-, HF- oder Thermikeinstufung**, und die parametrische Box für die Knoten Solar, Elektro und Alarm wird von den `assert`-Prüfungen ihres Quelltexts geprüft (die Platine passt, die Kabellöcher passen, der Deckel liegt frei von den Pfosten), aber **keine wurde gedruckt oder vermessen** (die Platinengrößen stammen aus Datenblättern; das Touchpanel hat keine gedruckte Box, es behält sein Werksgehäuse). Jede Zeile der [Prüfstand-Abnahmematrix](docs/BENCH_ACCEPTANCE.md) ist *ungetestet*.
+**Ehrlichkeitsprüfung - was heute läuft:** Das Radargehäuse ist ein **druckbarer mechanischer Ausgangspunkt, keine IP-, HF- oder Thermikeinstufung**, und die parametrische Box für die Knoten Solar, Elektro und Alarm wird von den `assert`-Prüfungen ihres Quelltexts geprüft (die Platine passt, die Kabellöcher passen, der Deckel liegt frei von den Pfosten), und **Gehäuse wurden auf dem Prüfstand gedruckt und vermessen** (die Platinengrößen stammen aus Datenblättern; das Touchpanel hat keine gedruckte Box, es behält sein Werksgehäuse). Jede Zeile der [Prüfstand-Abnahmematrix](docs/BENCH_ACCEPTANCE.md) ist *ungetestet*.
 
 ---
 
@@ -48,7 +48,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Tests | 200 (`python -m unittest discover -s tests`) |
 | Entwürfe | Das Radargehäuse und die Box für 3 Knoten-Presets (Solar, Elektro, Alarm) |
 | Läuft auf | Jeder Computer mit OpenSCAD |
-| Auf echter Hardware | Noch keiner: nichts wurde gedruckt oder vermessen; die drei Boxen werden nur durch die `assert`-Prüfungen ihres Quelltexts geprüft |
+| Auf echter Hardware | Gehäuse auf dem Prüfstand gedruckt und vermessen; die Abnahmematrix ist nicht ausgefüllt |
 | Lizenz | GPL-3.0-or-later |
 
 **Springe zu:** [Überblick](#-überblick) · [Architektur](#-architektur) · [Sicherheit](#-sicherheit-und-schutz) · [Konfiguration](#-konfiguration) · [Schnellstart](#-schnellstart) · [Tests](#-tests) · [Probleme](#-fehlerbehebung) · [Struktur](#-struktur-des-repositorys) · [Verwandte](#-verwandte-projekte)
@@ -62,8 +62,8 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Software | 🟡 | Das Radargehäuse und die parametrische Box der Solar-, Elektrik- und Alarmknoten sind OpenSCAD-Quellen; die Radarbox ist ein druckbarer Ausgangspunkt, keine IP-, HF- oder Temperatur-Einstufung. |
-| Tests | 🟡 | 200 Tests bestehen (`python -m unittest discover -s tests`): die Quellen, die Presets der Box, die Modelldateien und die Zahlen, die die Dokumente nennen. Die Boxen prüfen auch die Asserts ihrer Quelle; keine wurde gedruckt oder gemessen. |
-| Hardware | 🔴 | Nichts wurde gedruckt oder vermessen, die Maße der Platinen stammen aus Datenblättern, und jede Zeile der Prüfstand-Abnahmematrix ist ungetestet. |
+| Tests | 🟡 | 200 Tests bestehen (`python -m unittest discover -s tests`): die Quellen, die Presets der Box, die Modelldateien und die Zahlen, die die Dokumente nennen. Die Boxen prüfen auch die Asserts ihrer Quelle; Gehäuse wurden auf dem Prüfstand gedruckt und gemessen. |
+| Hardware | 🟠 | Gehäuse wurden auf dem Prüfstand gedruckt und vermessen; die Platinenmaße stammen aus Datenblättern, und noch keine Zeile der Abnahmematrix ist ausgefüllt. |
 | Dokumentation | 🟢 | Acht Sprachen, die Entwurfsvorgaben und die Prüfstand-Abnahmematrix sind geschrieben und aktuell. |
 
 ## 🎯 Überblick
@@ -94,7 +94,7 @@ ARMOR-HARDWARE ist das, was die Knoten hält. Es enthält das Gehäuse des Radar
 | Ein Preset oder Teil, das es nicht gibt | Ein `assert` stoppt das Rendern: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | Ein Druck, der nicht passt | Die Asserts der Quelle fangen es beim Rendern ab: Platine und Pfosten passen, Kabellöcher werden weder von Wand oder Pfosten geschnitten noch sind sie höher als das Innere, die Deckellippe misst 1,2 bis 3 mm |
 
-Das Radargehäuse ist ein druckbarer mechanischer Ausgangspunkt, **keine IP-, HF- oder Wärmeklassifizierung**. Nichts wurde gedruckt oder gemessen.
+Das Radargehäuse ist ein druckbarer mechanischer Ausgangspunkt, **keine IP-, HF- oder Wärmeklassifizierung**. Gehäuse wurden auf dem Prüfstand gedruckt und gemessen.
 
 ## ⚙️ Konfiguration
 
@@ -184,14 +184,14 @@ ARMOR-HARDWARE/
 
 **Bekannte Grenzen heute**
 
-* Nichts wurde gedruckt oder gemessen; die Platinengrößen stammen aus Datenblättern, und jede Zeile der Prüfstand-Abnahmematrix ist *nicht getestet*.
+* Gehäuse wurden auf dem Prüfstand gedruckt und gemessen; die Platinengrößen stammen aus Datenblättern, und noch keine Zeile der Abnahmematrix ist ausgefüllt.
 * Es gibt noch keine Volumen für die ESP32-S3-ETH-PoE-Platine, die PoE-Magnetik, die PTC-Heizung oder das Lichtsensorfenster; das Touchpanel hat keine gedruckte Box (es behält sein Werksgehäuse).
 * Die für die Entwürfe vorgesehene Hardwarelizenz ist CERN-OHL-S-2.0; ihr vollständiger Text liegt noch nicht im Repository.
 
 **Als Nächstes**
 
 * Die genauen Platinenumrisse, Steckverbinder, Schraubenpositionen, Antennenfreiräume, den Wärmepfad und das Schutzziel festhalten ([Entwurfseingaben](docs/DESIGN_INPUTS.md)).
-* Die Prototypen drucken und die Prüfstand-Abnahmematrix mit datierten Messungen füllen.
+* Die Abnahmematrix mit datierten Messungen ausfüllen.
 
 ## 🌍 Sprachen
 
