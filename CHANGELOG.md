@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Tried on the bench:** the enclosures have been printed and measured; the README and the manifest say so (the bench acceptance matrix is still empty).
 - The test count in the READMEs matches the tests that run now.
 
 ## [0.3.3] - Pin table and model export faults, more limit tests

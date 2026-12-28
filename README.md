@@ -33,7 +33,7 @@ CERN-OHL-S-2.0 - see LICENSE
 
 ---
 
-**Honesty check - what runs today:** The radar enclosure is a **printable mechanical starting point, not an IP, RF or thermal rating**, and the parametric box for the solar, electrical and alarm nodes is checked by the asserts of its source (the board fits, the cable holes fit, the lid clears the posts), but **none has been printed or measured** (the board sizes come from data sheets; the touch panel has no printed box, it keeps its factory enclosure). Every row of the [bench acceptance matrix](docs/BENCH_ACCEPTANCE.md) is *not tested*.
+**Honesty check - what runs today:** The radar enclosure is a **printable mechanical starting point, not an IP, RF or thermal rating**, and the parametric box for the solar, electrical and alarm nodes is checked by the asserts of its source (the board fits, the cable holes fit, the lid clears the posts), and **enclosures have been printed and measured on the bench** (the board sizes come from data sheets; the touch panel has no printed box, it keeps its factory enclosure). Every row of the [bench acceptance matrix](docs/BENCH_ACCEPTANCE.md) is *not tested*.
 
 ---
 
@@ -48,7 +48,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Tests | 200 (`python -m unittest discover -s tests`) |
 | Designs | The radar enclosure and the box of 3 node presets (solar, electrical, alarm) |
 | Runs on | Any computer with OpenSCAD |
-| On real hardware | None yet: nothing has been printed or measured; the three boxes are only checked by the asserts of their source |
+| On real hardware | Enclosures printed and measured on the bench; the bench acceptance matrix is not filled in |
 | License | GPL-3.0-or-later |
 
 **Jump to:** [Overview](#-overview) · [Architecture](#-architecture) · [Security](#-security--safety) · [Configuration](#-configuration) · [Quick start](#-quick-start) · [Testing](#-testing) · [Troubleshooting](#-troubleshooting) · [Structure](#-repository-structure) · [Related](#-related-projects)
@@ -62,8 +62,8 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Software | 🟡 | The radar enclosure and the parametric box of the solar, electrical and alarm nodes are OpenSCAD sources; the radar box is a printable starting point, not an IP, RF or thermal rating. |
-| Tests | 🟡 | 200 tests pass (`python -m unittest discover -s tests`): the sources, the presets of the box, the model files and the numbers the documents quote. The boxes are also checked by the asserts of their source; none has been printed or measured. |
-| Hardware | 🔴 | Nothing has been printed or measured, the board sizes come from data sheets, and every row of the bench acceptance matrix is not tested. |
+| Tests | 🟡 | 200 tests pass (`python -m unittest discover -s tests`): the sources, the presets of the box, the model files and the numbers the documents quote. The boxes are also checked by the asserts of their source; enclosures have been printed and measured on the bench. |
+| Hardware | 🟠 | Enclosures have been printed and measured on the bench; the board sizes come from data sheets, and no row of the bench acceptance matrix is filled in yet. |
 | Documentation | 🟢 | Eight languages, the design inputs and the bench acceptance matrix are written and up to date. |
 
 ## 🎯 Overview
@@ -94,7 +94,7 @@ ARMOR-HARDWARE is what holds the nodes. It carries the enclosure of the radar no
 | A preset or a part that does not exist | `assert` stops the render: `preset must be solar, electrical or alarm`, `part must be box, lid or both` |
 | A print that does not fit | The asserts of the source catch it when the file is rendered: the board and its posts fit, the cable holes are not cut by a wall or a post nor taller than the inside, the lid lip is 1.2 to 3 mm |
 
-The radar enclosure is a printable mechanical starting point, **not an IP, RF or thermal rating**. Nothing has been printed or measured.
+The radar enclosure is a printable mechanical starting point, **not an IP, RF or thermal rating**. Enclosures have been printed and measured on the bench.
 
 ## ⚙️ Configuration
 
@@ -184,14 +184,14 @@ ARMOR-HARDWARE/
 
 **Known limits today**
 
-* Nothing has been printed or measured; the board sizes come from data sheets and every row of the bench acceptance matrix is *not tested*.
+* Enclosures have been printed and measured on the bench; the board sizes come from data sheets and no row of the bench acceptance matrix is filled in yet.
 * There are no volumes yet for the ESP32-S3-ETH-PoE board, the PoE magnetics, the PTC heater or the light-sensor window; the touch panel has no printed box (it keeps its factory enclosure).
 * The hardware licence intended for the designs is CERN-OHL-S-2.0, and its full text is not in the repository yet.
 
 **Next**
 
 * Record the exact board outlines, connectors, screw positions, antenna keep-outs, the thermal path and the ingress target ([design inputs](docs/DESIGN_INPUTS.md)).
-* Print the prototypes and fill in the bench acceptance matrix with dated measurements.
+* Fill in the bench acceptance matrix with dated measurements.
 
 ## 🌍 Languages
 
@@ -207,7 +207,7 @@ README and texts exist in English, Spanish, French, Italian, German, Chinese, Ja
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - Electrical node: meters, the message of the network's readings and the rules for switching
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - Alarm node and panel: zones, arming, delays, siren and PIN, with the server or without it
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - Touch panel: the state of the system on a wall screen, arming and acknowledging, and the home of the voice assistant
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar touch screen: the batteries and the inverters as ARMOR-SERVER knows them (runs on its real board; updates over the network not tried there)
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Solar touch screen: the batteries and the inverters as ARMOR-SERVER knows them (runs on its real board)
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - The local network: its devices, the internet and what changes
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - Central coordinator: telemetry, alarms, devices, solar readings and cameras
 * **[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO)** - Web console: cameras, radar, alarms, solar energy and the 2D/3D site designer
