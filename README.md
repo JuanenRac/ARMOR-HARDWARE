@@ -1,7 +1,7 @@
 <!-- =============================================================================
 ARMOR-HARDWARE
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-CERN-OHL-S-2.0 - see LICENSE
+CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ============================================================================= -->
 
 <p align="center">
@@ -24,7 +24,7 @@ CERN-OHL-S-2.0 - see LICENSE
 ### Enclosures, electronics and the bench acceptance matrix
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
   <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
@@ -49,7 +49,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Designs | The radar enclosure and the box of 3 node presets (solar, electrical, alarm) |
 | Runs on | Any computer with OpenSCAD |
 | On real hardware | Enclosures printed and measured on the bench; the bench acceptance matrix is not filled in |
-| License | GPL-3.0-or-later |
+| License | CERN-OHL-S-2.0 (designs), GPL-3.0-or-later (code) |
 
 **Jump to:** [Overview](#-overview) · [Architecture](#-architecture) · [Security](#-security--safety) · [Configuration](#-configuration) · [Quick start](#-quick-start) · [Testing](#-testing) · [Troubleshooting](#-troubleshooting) · [Structure](#-repository-structure) · [Related](#-related-projects)
 
@@ -124,7 +124,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-See the [validation boundary](docs/VALIDATION.md). The intended hardware licence is CERN-OHL-S-2.0; add its full text before releasing the designs.
+See the [validation boundary](docs/VALIDATION.md). The designs are licensed under CERN-OHL-S-2.0 and the code under GPL-3.0-or-later.
 
 ## 🧪 Testing
 
@@ -161,21 +161,21 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                the enclosures and their model files
-├── docs/                                the guides of this repository
-├── tests/                               the tests
-├── tools/                               the shared CI checks and project tooling
-├── .github/                             CI workflow, issue and pull-request templates
-├── images/                              banner, icon and the two pictures of this README
-├── build.sh build.bat                   build through the shared project workflow
-├── test.sh test.bat                     run the tests through the shared workflow
-├── run.sh run.bat                       start through the shared project workflow
-├── armor.project.json                   manifest: version, role, maturity, build command
-├── CHANGELOG.md                         what changed in each version
-├── SECURITY.md SUPPORT.md LICENSE       security policy, support and license
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md   how to contribute and the code of conduct
-├── build-test.sh build-test.bat         run the tests through the shared workflow
-└── .gitattributes .gitignore            Git settings
+├── scad/                                        the enclosures and their model files
+├── docs/                                        the guides of this repository
+├── tests/                                       the tests
+├── tools/                                       the shared CI checks and project tooling
+├── .github/                                     CI workflow, issue and pull-request templates
+├── images/                                      banner, icon and the two pictures of this README
+├── build.sh build.bat                           build through the shared project workflow
+├── test.sh test.bat                             run the tests through the shared workflow
+├── run.sh run.bat                               start through the shared project workflow
+├── armor.project.json                           manifest: version, role, maturity, build command
+├── CHANGELOG.md                                 what changed in each version
+├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   security policy, support and license
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md           how to contribute and the code of conduct
+├── build-test.sh build-test.bat                 run the tests through the shared workflow
+└── .gitattributes .gitignore                    Git settings
 ```
 
 </details>
@@ -186,7 +186,6 @@ ARMOR-HARDWARE/
 
 * Enclosures have been printed and measured on the bench; the board sizes come from data sheets and no row of the bench acceptance matrix is filled in yet.
 * There are no volumes yet for the ESP32-S3-ETH-PoE board, the PoE magnetics, the PTC heater or the light-sensor window; the touch panel has no printed box (it keeps its factory enclosure).
-* The hardware licence intended for the designs is CERN-OHL-S-2.0, and its full text is not in the repository yet.
 
 **Next**
 
@@ -246,4 +245,4 @@ README and texts exist in English, Spanish, French, Italian, German, Chinese, Ja
 
 ## 📜 LICENSE
 
-GPL-3.0-or-later - see [LICENSE](LICENSE).
+Hardware designs: CERN-OHL-S-2.0, see [LICENSE](LICENSE). Code (tools, tests, scripts): GPL-3.0-or-later, see [LICENSE-GPL](LICENSE-GPL).

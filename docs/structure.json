@@ -434,8 +434,8 @@
           }
         },
         {
-          "name": "SECURITY.md  SUPPORT.md  LICENSE",
-          "tree_name": "SECURITY.md SUPPORT.md LICENSE",
+          "name": "SECURITY.md  SUPPORT.md  LICENSE  LICENSE-GPL",
+          "tree_name": "SECURITY.md SUPPORT.md LICENSE LICENSE-GPL",
           "desc": {
             "en": "security policy, support and license",
             "es": "política de seguridad, soporte y licencia",

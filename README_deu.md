@@ -1,7 +1,7 @@
 <!-- =============================================================================
 ARMOR-HARDWARE
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-CERN-OHL-S-2.0 - see LICENSE
+CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ============================================================================= -->
 
 <p align="center">
@@ -24,7 +24,7 @@ CERN-OHL-S-2.0 - see LICENSE
 ### Gehäuse, Elektronik und die Abnahmematrix am Prüfstand
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 oder neuer">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="GPL 3.0 oder neuer">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
   <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
@@ -49,7 +49,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | Entwürfe | Das Radargehäuse und die Box für 3 Knoten-Presets (Solar, Elektro, Alarm) |
 | Läuft auf | Jeder Computer mit OpenSCAD |
 | Auf echter Hardware | Gehäuse auf dem Prüfstand gedruckt und vermessen; die Abnahmematrix ist nicht ausgefüllt |
-| Lizenz | GPL-3.0-or-later |
+| Lizenz | CERN-OHL-S-2.0 (Entwürfe), GPL-3.0-or-later (Code) |
 
 **Springe zu:** [Überblick](#-überblick) · [Architektur](#-architektur) · [Sicherheit](#-sicherheit-und-schutz) · [Konfiguration](#-konfiguration) · [Schnellstart](#-schnellstart) · [Tests](#-tests) · [Probleme](#-fehlerbehebung) · [Struktur](#-struktur-des-repositorys) · [Verwandte](#-verwandte-projekte)
 
@@ -124,7 +124,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-Siehe die [Validierungsgrenze](docs/VALIDATION.md). Die vorgesehene Hardware-Lizenz ist CERN-OHL-S-2.0; fügen Sie ihren vollständigen Text hinzu, bevor Sie die Entwürfe veröffentlichen.
+Siehe die [Validierungsgrenze](docs/VALIDATION.md). Die Entwürfe stehen unter CERN-OHL-S-2.0, der Code unter GPL-3.0-or-later.
 
 ## 🧪 Tests
 
@@ -161,21 +161,21 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                die Gehäuse und ihre Modelldateien
-├── docs/                                die Anleitungen dieses Repositorys
-├── tests/                               die Tests
-├── tools/                               die gemeinsamen CI-Prüfungen und Projektwerkzeuge
-├── .github/                             CI-Workflow sowie Vorlagen für Issues und Pull Requests
-├── images/                              Banner, Symbol und die zwei Bilder dieses READMEs
-├── build.sh build.bat                   Build über den gemeinsamen Projekt-Workflow
-├── test.sh test.bat                     Tests über den gemeinsamen Workflow ausführen
-├── run.sh run.bat                       Start über den gemeinsamen Projekt-Workflow
-├── armor.project.json                   Manifest: Version, Rolle, Reifegrad, Build-Befehl
-├── CHANGELOG.md                         was sich in jeder Version geändert hat
-├── SECURITY.md SUPPORT.md LICENSE       Sicherheitsrichtlinie, Support und Lizenz
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md   Mitwirkung und Verhaltenskodex
-├── build-test.sh build-test.bat         Tests über den gemeinsamen Workflow ausführen
-└── .gitattributes .gitignore            Git-Einstellungen
+├── scad/                                        die Gehäuse und ihre Modelldateien
+├── docs/                                        die Anleitungen dieses Repositorys
+├── tests/                                       die Tests
+├── tools/                                       die gemeinsamen CI-Prüfungen und Projektwerkzeuge
+├── .github/                                     CI-Workflow sowie Vorlagen für Issues und Pull Requests
+├── images/                                      Banner, Symbol und die zwei Bilder dieses READMEs
+├── build.sh build.bat                           Build über den gemeinsamen Projekt-Workflow
+├── test.sh test.bat                             Tests über den gemeinsamen Workflow ausführen
+├── run.sh run.bat                               Start über den gemeinsamen Projekt-Workflow
+├── armor.project.json                           Manifest: Version, Rolle, Reifegrad, Build-Befehl
+├── CHANGELOG.md                                 was sich in jeder Version geändert hat
+├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   Sicherheitsrichtlinie, Support und Lizenz
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md           Mitwirkung und Verhaltenskodex
+├── build-test.sh build-test.bat                 Tests über den gemeinsamen Workflow ausführen
+└── .gitattributes .gitignore                    Git-Einstellungen
 ```
 
 </details>
@@ -186,7 +186,6 @@ ARMOR-HARDWARE/
 
 * Gehäuse wurden auf dem Prüfstand gedruckt und gemessen; die Platinengrößen stammen aus Datenblättern, und noch keine Zeile der Abnahmematrix ist ausgefüllt.
 * Es gibt noch keine Volumen für die ESP32-S3-ETH-PoE-Platine, die PoE-Magnetik, die PTC-Heizung oder das Lichtsensorfenster; das Touchpanel hat keine gedruckte Box (es behält sein Werksgehäuse).
-* Die für die Entwürfe vorgesehene Hardwarelizenz ist CERN-OHL-S-2.0; ihr vollständiger Text liegt noch nicht im Repository.
 
 **Als Nächstes**
 
@@ -246,4 +245,4 @@ README und Texte gibt es auf Englisch, Spanisch, Französisch, Italienisch, Deut
 
 ## 📜 LIZENZ
 
-GPL-3.0-or-later - siehe [LICENSE](LICENSE).
+Hardware-Entwürfe: CERN-OHL-S-2.0, siehe [LICENSE](LICENSE). Code (Werkzeuge, Tests, Skripte): GPL-3.0-or-later, siehe [LICENSE-GPL](LICENSE-GPL).

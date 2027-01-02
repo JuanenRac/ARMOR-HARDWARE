@@ -1,7 +1,7 @@
 <!-- =============================================================================
 ARMOR-HARDWARE
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-CERN-OHL-S-2.0 - see LICENSE
+CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ============================================================================= -->
 
 <p align="center">
@@ -24,7 +24,7 @@ CERN-OHL-S-2.0 - see LICENSE
 ### 外壳、电子器件和台架验收矩阵
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
   <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
@@ -49,7 +49,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | 设计 | 雷达外壳和 3 种节点预设（太阳能、电气、报警）的盒子 |
 | 运行位置 | 任何装有 OpenSCAD 的计算机 |
 | 真实硬件 | 已在台架上打印并测量外壳；台架验收矩阵尚未填写 |
-| 许可证 | GPL-3.0-or-later |
+| 许可证 | CERN-OHL-S-2.0（设计），GPL-3.0-or-later（代码） |
 
 **跳转到：** [概述](#-概述) · [架构](#-架构) · [安全](#-安全与防护) · [配置](#-配置) · [快速开始](#-快速开始) · [测试](#-测试) · [故障排除](#-故障排除) · [结构](#-仓库结构) · [相关项目](#-相关项目)
 
@@ -124,7 +124,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-参见[验证边界](docs/VALIDATION.md)。预期的硬件许可证是 CERN-OHL-S-2.0；发布设计前请加入其完整文本。
+参见[验证边界](docs/VALIDATION.md)。设计采用 CERN-OHL-S-2.0 许可，代码采用 GPL-3.0-or-later 许可。
 
 ## 🧪 测试
 
@@ -161,21 +161,21 @@ python -I tools/armor_ci_validate.py
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                外壳及其模型文件
-├── docs/                                本仓库的指南
-├── tests/                               测试
-├── tools/                               共享的 CI 检查和项目工具
-├── .github/                             CI 工作流以及 Issue 和 Pull Request 模板
-├── images/                              横幅、图标和本 README 的两幅图
-├── build.sh build.bat                   通过共享的项目工作流构建
-├── test.sh test.bat                     通过共享工作流运行测试
-├── run.sh run.bat                       通过共享的项目工作流启动
-├── armor.project.json                   清单：版本、角色、成熟度、构建命令
-├── CHANGELOG.md                         每个版本的变化
-├── SECURITY.md SUPPORT.md LICENSE       安全策略、支持和许可证
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md   如何贡献与行为准则
-├── build-test.sh build-test.bat         通过共享工作流运行测试
-└── .gitattributes .gitignore            Git 设置
+├── scad/                                        外壳及其模型文件
+├── docs/                                        本仓库的指南
+├── tests/                                       测试
+├── tools/                                       共享的 CI 检查和项目工具
+├── .github/                                     CI 工作流以及 Issue 和 Pull Request 模板
+├── images/                                      横幅、图标和本 README 的两幅图
+├── build.sh build.bat                           通过共享的项目工作流构建
+├── test.sh test.bat                             通过共享工作流运行测试
+├── run.sh run.bat                               通过共享的项目工作流启动
+├── armor.project.json                           清单：版本、角色、成熟度、构建命令
+├── CHANGELOG.md                                 每个版本的变化
+├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   安全策略、支持和许可证
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md           如何贡献与行为准则
+├── build-test.sh build-test.bat                 通过共享工作流运行测试
+└── .gitattributes .gitignore                    Git 设置
 ```
 
 </details>
@@ -186,7 +186,6 @@ ARMOR-HARDWARE/
 
 * 已在台架上打印并测量过外壳；电路板尺寸来自数据手册，台架验收矩阵还没有填写任何一行。
 * 尚未绘制 ESP32-S3-ETH-PoE 电路板、PoE 磁性元件、PTC 加热器和光传感器窗口的立体模型；触摸面板没有打印的盒子（保留出厂外壳）。
-* 设计拟采用的硬件许可证是 CERN-OHL-S-2.0，其全文尚未放入仓库。
 
 **下一步**
 
@@ -246,4 +245,4 @@ README 和文本提供英语、西班牙语、法语、意大利语、德语、�
 
 ## 📜 许可证
 
-GPL-3.0-or-later - 见 [LICENSE](LICENSE)。
+硬件设计：CERN-OHL-S-2.0，见 [LICENSE](LICENSE)。代码（工具、测试、脚本）：GPL-3.0-or-later，见 [LICENSE-GPL](LICENSE-GPL)。

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. Hardware design: see LICENSE.
 // ==========================================================
 // A.R.M.O.R - CORNER BASE WITH DYNAMICALLY LINKED SLOTS
 // ==========================================================

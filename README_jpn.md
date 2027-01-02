@@ -1,7 +1,7 @@
 <!-- =============================================================================
 ARMOR-HARDWARE
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-CERN-OHL-S-2.0 - see LICENSE
+CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ============================================================================= -->
 
 <p align="center">
@@ -24,7 +24,7 @@ CERN-OHL-S-2.0 - see LICENSE
 ### 筐体、電子部品、ベンチ受け入れマトリクス
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
   <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
@@ -49,7 +49,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | 設計 | レーダー筐体と 3 つのノードプリセット（ソーラー、電気、アラーム）の箱 |
 | 動作環境 | OpenSCAD のある任意のコンピューター |
 | 実機での確認 | ベンチで筐体の印刷と計測を実施。ベンチ受入マトリクスは未記入です |
-| ライセンス | GPL-3.0-or-later |
+| ライセンス | CERN-OHL-S-2.0（設計）、GPL-3.0-or-later（コード） |
 
 **移動先：** [概要](#-概要) · [アーキテクチャ](#-アーキテクチャ) · [セキュリティ](#-セキュリティと安全) · [設定](#-設定) · [クイックスタート](#-クイックスタート) · [テスト](#-テスト) · [トラブルシューティング](#-トラブルシューティング) · [構成](#-リポジトリの構成) · [関連](#-関連プロジェクト)
 
@@ -124,7 +124,7 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-[検証の境界](docs/VALIDATION.md)を参照してください。想定しているハードウェアライセンスは CERN-OHL-S-2.0 で、設計を公開する前に全文を追加してください。
+[検証の境界](docs/VALIDATION.md)を参照してください。設計は CERN-OHL-S-2.0、コードは GPL-3.0-or-later でライセンスされています。
 
 ## 🧪 テスト
 
@@ -161,21 +161,21 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                筐体とそのモデルファイル
-├── docs/                                このリポジトリのガイド
-├── tests/                               テスト
-├── tools/                               共通の CI チェックとプロジェクトツール
-├── .github/                             CI ワークフローと Issue・Pull Request のテンプレート
-├── images/                              バナー、アイコン、この README の 2 つの図
-├── build.sh build.bat                   共通のプロジェクトワークフローでビルド
-├── test.sh test.bat                     共通のワークフローでテストを実行
-├── run.sh run.bat                       共通のプロジェクトワークフローで起動
-├── armor.project.json                   マニフェスト：バージョン、役割、成熟度、ビルドコマンド
-├── CHANGELOG.md                         各バージョンの変更点
-├── SECURITY.md SUPPORT.md LICENSE       セキュリティポリシー、サポート、ライセンス
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md   貢献方法と行動規範
-├── build-test.sh build-test.bat         共通のワークフローでテストを実行
-└── .gitattributes .gitignore            Git の設定
+├── scad/                                        筐体とそのモデルファイル
+├── docs/                                        このリポジトリのガイド
+├── tests/                                       テスト
+├── tools/                                       共通の CI チェックとプロジェクトツール
+├── .github/                                     CI ワークフローと Issue・Pull Request のテンプレート
+├── images/                                      バナー、アイコン、この README の 2 つの図
+├── build.sh build.bat                           共通のプロジェクトワークフローでビルド
+├── test.sh test.bat                             共通のワークフローでテストを実行
+├── run.sh run.bat                               共通のプロジェクトワークフローで起動
+├── armor.project.json                           マニフェスト：バージョン、役割、成熟度、ビルドコマンド
+├── CHANGELOG.md                                 各バージョンの変更点
+├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   セキュリティポリシー、サポート、ライセンス
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md           貢献方法と行動規範
+├── build-test.sh build-test.bat                 共通のワークフローでテストを実行
+└── .gitattributes .gitignore                    Git の設定
 ```
 
 </details>
@@ -186,7 +186,6 @@ ARMOR-HARDWARE/
 
 * ベンチで筐体の印刷と測定を行いました。基板サイズはデータシート由来で、ベンチ受け入れマトリクスはまだどの行も記入していません。
 * ESP32-S3-ETH-PoE 基板、PoE マグネティクス、PTC ヒーター、光センサー窓の立体はまだなく、タッチパネルには印刷した箱がありません（工場出荷時の筐体のままです）。
-* 設計に予定しているハードウェアライセンスは CERN-OHL-S-2.0 で、全文はまだリポジトリにありません。
 
 **今後**
 
@@ -246,4 +245,4 @@ README とテキストは、英語、スペイン語、フランス語、イタ�
 
 ## 📜 ライセンス
 
-GPL-3.0-or-later - [LICENSE](LICENSE) を参照してください。
+ハードウェア設計：CERN-OHL-S-2.0（[LICENSE](LICENSE)）。コード（ツール、テスト、スクリプト）：GPL-3.0-or-later（[LICENSE-GPL](LICENSE-GPL)）。
