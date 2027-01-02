@@ -24,9 +24,9 @@ CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ### Enclosures, electronics and the bench acceptance matrix
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="GPL 3.0 or later">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="CERN-OHL-S 2.0 and GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
-  <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-203%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-00E5FF.svg" alt="Maturity">
 </p>
@@ -45,7 +45,7 @@ CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 | Maturity | Functional |
 | Role | Enclosures, electronics and the bench acceptance matrix (family: Hardware, parent: ARMOR-NODE-RADAR) |
 | Stack | OpenSCAD 2021.01+ (CAD), Python 3.11+ (checks) |
-| Tests | 200 (`python -m unittest discover -s tests`) |
+| Tests | 203 (`python -m unittest discover -s tests`) |
 | Designs | The radar enclosure and the box of 3 node presets (solar, electrical, alarm) |
 | Runs on | Any computer with OpenSCAD |
 | On real hardware | Enclosures printed and measured on the bench; the bench acceptance matrix is not filled in |
@@ -62,7 +62,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Software | 🟡 | The radar enclosure and the parametric box of the solar, electrical and alarm nodes are OpenSCAD sources; the radar box is a printable starting point, not an IP, RF or thermal rating. |
-| Tests | 🟡 | 200 tests pass (`python -m unittest discover -s tests`): the sources, the presets of the box, the model files and the numbers the documents quote. The boxes are also checked by the asserts of their source; enclosures have been printed and measured on the bench. |
+| Tests | 🟡 | 203 tests pass (`python -m unittest discover -s tests`): the sources, the presets of the box, the model files and the numbers the documents quote. The boxes are also checked by the asserts of their source; enclosures have been printed and measured on the bench. |
 | Hardware | 🟠 | Enclosures have been printed and measured on the bench; the board sizes come from data sheets, and no row of the bench acceptance matrix is filled in yet. |
 | Documentation | 🟢 | Eight languages, the design inputs and the bench acceptance matrix are written and up to date. |
 
@@ -129,7 +129,7 @@ See the [validation boundary](docs/VALIDATION.md). The designs are licensed unde
 ## 🧪 Testing
 
 ```powershell
-python -m unittest discover -s tests   # 200 tests (10 render the box with OpenSCAD and are skipped without it)
+python -m unittest discover -s tests   # 203 tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
 ```
 
@@ -139,6 +139,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | The box rendered by OpenSCAD: the size of every piece of every preset, a changed parameter, and what the asserts of the source refuse (10 need OpenSCAD) |
 | `test_slicer_projects.py` | 11 | The slicer projects against their sources: the record, the envelope, the cable hole and the cover thickness of their meshes |
 | `test_measurement_record.py` | 12 | A filled measurement record and the bench matrix that rests on it, with made-up lines |
+| `test_licences.py` | 3 | The two licences are said the same way everywhere |
 
 OpenSCAD renders every piece on a machine that has it: the radar base and cover, and the box and lid of the three presets. The [bench acceptance matrix](docs/BENCH_ACCEPTANCE.md) is where a printed prototype is judged.
 

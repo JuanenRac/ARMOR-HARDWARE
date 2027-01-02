@@ -24,9 +24,9 @@ CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ### Caixas, eletrónica e a matriz de aceitação de bancada
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="GPL 3.0 or later">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="CERN-OHL-S 2.0 and GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
-  <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-203%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-00E5FF.svg" alt="Maturity">
 </p>
@@ -45,7 +45,7 @@ CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 | Maturidade | Funcional |
 | Função | Caixas, eletrónica e a matriz de aceitação em bancada (família: Hardware, pai: ARMOR-NODE-RADAR) |
 | Tecnologia | OpenSCAD 2021.01+ (CAD), Python 3.11+ (verificações) |
-| Testes | 200 (`python -m unittest discover -s tests`) |
+| Testes | 203 (`python -m unittest discover -s tests`) |
 | Desenhos | A caixa do radar e a caixa de 3 presets de nó (solar, elétrico, alarme) |
 | Funciona em | Qualquer computador com OpenSCAD |
 | Em hardware real | Caixas impressas e medidas na bancada; a matriz de aceitação não está preenchida |
@@ -62,7 +62,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Software | 🟡 | A caixa do radar e a caixa paramétrica dos nós solar, elétrico e de alarme são fontes de OpenSCAD; a caixa do radar é um ponto de partida imprimível, não uma classificação IP, RF nem térmica. |
-| Testes | 🟡 | Passam 200 testes (`python -m unittest discover -s tests`): as fontes, os presets da caixa, os ficheiros de modelo e os números que os documentos citam. As caixas também são verificadas pelos `assert` da sua fonte; já foram impressas e medidas caixas na bancada. |
+| Testes | 🟡 | Passam 203 testes (`python -m unittest discover -s tests`): as fontes, os presets da caixa, os ficheiros de modelo e os números que os documentos citam. As caixas também são verificadas pelos `assert` da sua fonte; já foram impressas e medidas caixas na bancada. |
 | Hardware | 🟠 | Já foram impressas e medidas caixas na bancada; as medidas das placas vêm de folhas de dados e nenhuma linha da matriz de aceitação está preenchida. |
 | Documentação | 🟢 | Oito idiomas, os dados de projeto e a matriz de aceitação em bancada estão escritos e atualizados. |
 
@@ -129,7 +129,7 @@ Veja o [limite de validação](docs/VALIDATION.md). Os desenhos estão sob a CER
 ## 🧪 Testes
 
 ```powershell
-python -m unittest discover -s tests   # 200 tests (10 render the box with OpenSCAD and are skipped without it)
+python -m unittest discover -s tests   # 203 tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
 ```
 
@@ -139,6 +139,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | A caixa renderizada com o OpenSCAD: o tamanho de cada peça de cada preset, um parâmetro alterado e o que os asserts da fonte recusam (10 precisam do OpenSCAD) |
 | `test_slicer_projects.py` | 11 | Os projetos de fatiador face às suas fontes: o registo, o volume envolvente, o furo do cabo e a espessura da tampa das suas malhas |
 | `test_measurement_record.py` | 12 | Um registo de medidas preenchido e a matriz de bancada que assenta nele, com linhas inventadas |
+| `test_licences.py` | 3 | As duas licenças são ditas da mesma forma em todo o lado |
 
 O OpenSCAD renderiza cada peça numa máquina que o tenha: a base e a tampa do radar, e a caixa e a tampa dos três presets. A [matriz de aceitação em bancada](docs/BENCH_ACCEPTANCE.md) é onde se avalia um protótipo impresso.
 

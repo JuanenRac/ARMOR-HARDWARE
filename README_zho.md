@@ -24,9 +24,9 @@ CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ### 外壳、电子器件和台架验收矩阵
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="GPL 3.0 or later">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="CERN-OHL-S 2.0 and GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
-  <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-203%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-00E5FF.svg" alt="Maturity">
 </p>
@@ -45,7 +45,7 @@ CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 | 成熟度 | 可用 |
 | 角色 | 外壳、电子元件和台架验收矩阵（家族：Hardware，上级：ARMOR-NODE-RADAR） |
 | 技术栈 | OpenSCAD 2021.01+（CAD）、Python 3.11+（检查） |
-| 测试 | 200 (`python -m unittest discover -s tests`) |
+| 测试 | 203 (`python -m unittest discover -s tests`) |
 | 设计 | 雷达外壳和 3 种节点预设（太阳能、电气、报警）的盒子 |
 | 运行位置 | 任何装有 OpenSCAD 的计算机 |
 | 真实硬件 | 已在台架上打印并测量外壳；台架验收矩阵尚未填写 |
@@ -62,7 +62,7 @@ CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 软件 | 🟡 | 雷达外壳以及光伏、电气和报警节点的参数化盒子都是 OpenSCAD 源文件；雷达盒子是可打印的起点，并非 IP、射频或温度等级。 |
-| 测试 | 🟡 | 200 个测试通过（`python -m unittest discover -s tests`）：源文件、盒子预设、模型文件以及文档中引用的数字。盒子也由其源码中的 `assert` 检查；已在台架上打印并测量过外壳。 |
+| 测试 | 🟡 | 203 个测试通过（`python -m unittest discover -s tests`）：源文件、盒子预设、模型文件以及文档中引用的数字。盒子也由其源码中的 `assert` 检查；已在台架上打印并测量过外壳。 |
 | 硬件 | 🟠 | 已在台架上打印并测量过外壳；板子尺寸来自数据手册，测试台验收矩阵还没有填写任何一行。 |
 | 文档 | 🟢 | 八种语言、设计输入和测试台验收矩阵均已编写并保持最新。 |
 
@@ -129,7 +129,7 @@ python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ## 🧪 测试
 
 ```powershell
-python -m unittest discover -s tests   # 200 tests (10 render the box with OpenSCAD and are skipped without it)
+python -m unittest discover -s tests   # 203 tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
 ```
 
@@ -139,6 +139,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | 用 OpenSCAD 渲染的盒子：每个预设每个部件的尺寸、改变的参数，以及源文件的 assert 所拒绝的内容（其中 10 个需要 OpenSCAD） |
 | `test_slicer_projects.py` | 11 | 切片项目与源文件对照：记录、外形尺寸、网格中的电缆孔和盖板厚度 |
 | `test_measurement_record.py` | 12 | 已填写的测量记录以及以其为依据的台架矩阵（使用虚构行） |
+| `test_licences.py` | 3 | 两种许可证在各处的表述一致 |
 
 在装有 OpenSCAD 的机器上会渲染每个部件：雷达底座和盖板，以及三种预设的盒子和盖子。打印出的原型由[台架验收矩阵](docs/BENCH_ACCEPTANCE.md)评判。
 
