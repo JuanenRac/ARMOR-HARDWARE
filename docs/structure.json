@@ -434,8 +434,8 @@
           }
         },
         {
-          "name": "SECURITY.md  SUPPORT.md  LICENSE  LICENSE-GPL",
-          "tree_name": "SECURITY.md SUPPORT.md LICENSE LICENSE-GPL",
+          "name": "SECURITY.md  SUPPORT.md  LICENSE",
+          "tree_name": "SECURITY.md SUPPORT.md LICENSE",
           "desc": {
             "en": "security policy, support and license",
             "es": "política de seguridad, soporte y licencia",
@@ -447,6 +447,7 @@
             "pt": "política de segurança, apoio e licença"
           }
         },
+        { "name": "LICENSE-GPL", "desc": { "en": "the licence of the code", "es": "la licencia del código", "de": "die Lizenz des Codes", "fr": "la licence du code", "it": "la licenza del codice", "ja": "コードのライセンス", "zh": "代码的许可证", "pt": "a licença do código" } },
         {
           "name": "CONTRIBUTING.md  CODE_OF_CONDUCT.md",
           "tree_name": "CONTRIBUTING.md CODE_OF_CONDUCT.md",

@@ -162,21 +162,22 @@ OpenSCAD rend chaque pièce sur une machine qui l'a : la base et le couvercle du
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                        les boîtiers et leurs fichiers de modèle
-├── docs/                                        les guides de ce dépôt
-├── tests/                                       les tests
-├── tools/                                       les contrôles CI partagés et les outils du projet
-├── .github/                                     workflow CI et modèles d'issues et de pull requests
-├── images/                                      bannière, icône et les deux images de ce README
-├── build.sh build.bat                           build par le flux de projet partagé
-├── test.sh test.bat                             lancer les tests par le flux partagé
-├── run.sh run.bat                               démarrer par le flux de projet partagé
-├── armor.project.json                           manifeste : version, rôle, maturité, commande de build
-├── CHANGELOG.md                                 ce qui a changé à chaque version
-├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   politique de sécurité, support et licence
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md           comment contribuer et le code de conduite
-├── build-test.sh build-test.bat                 lancer les tests par le flux partagé
-└── .gitattributes .gitignore                    réglages Git
+├── scad/                                les boîtiers et leurs fichiers de modèle
+├── docs/                                les guides de ce dépôt
+├── tests/                               les tests
+├── tools/                               les contrôles CI partagés et les outils du projet
+├── .github/                             workflow CI et modèles d'issues et de pull requests
+├── images/                              bannière, icône et les deux images de ce README
+├── build.sh build.bat                   build par le flux de projet partagé
+├── test.sh test.bat                     lancer les tests par le flux partagé
+├── run.sh run.bat                       démarrer par le flux de projet partagé
+├── armor.project.json                   manifeste : version, rôle, maturité, commande de build
+├── CHANGELOG.md                         ce qui a changé à chaque version
+├── SECURITY.md SUPPORT.md LICENSE       politique de sécurité, support et licence
+├── LICENSE-GPL                          la licence du code
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md   comment contribuer et le code de conduite
+├── build-test.sh build-test.bat         lancer les tests par le flux partagé
+└── .gitattributes .gitignore            réglages Git
 ```
 
 </details>

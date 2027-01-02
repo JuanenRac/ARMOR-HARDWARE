@@ -162,21 +162,22 @@ python -I tools/armor_ci_validate.py
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                        外壳及其模型文件
-├── docs/                                        本仓库的指南
-├── tests/                                       测试
-├── tools/                                       共享的 CI 检查和项目工具
-├── .github/                                     CI 工作流以及 Issue 和 Pull Request 模板
-├── images/                                      横幅、图标和本 README 的两幅图
-├── build.sh build.bat                           通过共享的项目工作流构建
-├── test.sh test.bat                             通过共享工作流运行测试
-├── run.sh run.bat                               通过共享的项目工作流启动
-├── armor.project.json                           清单：版本、角色、成熟度、构建命令
-├── CHANGELOG.md                                 每个版本的变化
-├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   安全策略、支持和许可证
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md           如何贡献与行为准则
-├── build-test.sh build-test.bat                 通过共享工作流运行测试
-└── .gitattributes .gitignore                    Git 设置
+├── scad/                                外壳及其模型文件
+├── docs/                                本仓库的指南
+├── tests/                               测试
+├── tools/                               共享的 CI 检查和项目工具
+├── .github/                             CI 工作流以及 Issue 和 Pull Request 模板
+├── images/                              横幅、图标和本 README 的两幅图
+├── build.sh build.bat                   通过共享的项目工作流构建
+├── test.sh test.bat                     通过共享工作流运行测试
+├── run.sh run.bat                       通过共享的项目工作流启动
+├── armor.project.json                   清单：版本、角色、成熟度、构建命令
+├── CHANGELOG.md                         每个版本的变化
+├── SECURITY.md SUPPORT.md LICENSE       安全策略、支持和许可证
+├── LICENSE-GPL                          代码的许可证
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md   如何贡献与行为准则
+├── build-test.sh build-test.bat         通过共享工作流运行测试
+└── .gitattributes .gitignore            Git 设置
 ```
 
 </details>

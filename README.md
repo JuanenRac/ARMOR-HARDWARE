@@ -162,21 +162,22 @@ OpenSCAD renders every piece on a machine that has it: the radar base and cover,
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                        the enclosures and their model files
-├── docs/                                        the guides of this repository
-├── tests/                                       the tests
-├── tools/                                       the shared CI checks and project tooling
-├── .github/                                     CI workflow, issue and pull-request templates
-├── images/                                      banner, icon and the two pictures of this README
-├── build.sh build.bat                           build through the shared project workflow
-├── test.sh test.bat                             run the tests through the shared workflow
-├── run.sh run.bat                               start through the shared project workflow
-├── armor.project.json                           manifest: version, role, maturity, build command
-├── CHANGELOG.md                                 what changed in each version
-├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   security policy, support and license
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md           how to contribute and the code of conduct
-├── build-test.sh build-test.bat                 run the tests through the shared workflow
-└── .gitattributes .gitignore                    Git settings
+├── scad/                                the enclosures and their model files
+├── docs/                                the guides of this repository
+├── tests/                               the tests
+├── tools/                               the shared CI checks and project tooling
+├── .github/                             CI workflow, issue and pull-request templates
+├── images/                              banner, icon and the two pictures of this README
+├── build.sh build.bat                   build through the shared project workflow
+├── test.sh test.bat                     run the tests through the shared workflow
+├── run.sh run.bat                       start through the shared project workflow
+├── armor.project.json                   manifest: version, role, maturity, build command
+├── CHANGELOG.md                         what changed in each version
+├── SECURITY.md SUPPORT.md LICENSE       security policy, support and license
+├── LICENSE-GPL                          the licence of the code
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md   how to contribute and the code of conduct
+├── build-test.sh build-test.bat         run the tests through the shared workflow
+└── .gitattributes .gitignore            Git settings
 ```
 
 </details>

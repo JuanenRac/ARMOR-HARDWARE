@@ -162,21 +162,22 @@ OpenSCAD renderiza cada pieza en una máquina que lo tenga: la base y la tapa de
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                        las cajas y sus ficheros de modelo
-├── docs/                                        las guías de este repositorio
-├── tests/                                       las pruebas
-├── tools/                                       las comprobaciones de CI compartidas y las herramientas del proyecto
-├── .github/                                     flujo de CI y plantillas de issues y pull requests
-├── images/                                      banner, icono y las dos imágenes de este README
-├── build.sh build.bat                           compilar con el flujo de proyecto compartido
-├── test.sh test.bat                             ejecutar las pruebas con el flujo compartido
-├── run.sh run.bat                               arrancar con el flujo de proyecto compartido
-├── armor.project.json                           manifiesto: versión, rol, madurez, comando de build
-├── CHANGELOG.md                                 qué cambió en cada versión
-├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   política de seguridad, soporte y licencia
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md           cómo contribuir y el código de conducta
-├── build-test.sh build-test.bat                 ejecutar las pruebas con el flujo compartido
-└── .gitattributes .gitignore                    ajustes de Git
+├── scad/                                las cajas y sus ficheros de modelo
+├── docs/                                las guías de este repositorio
+├── tests/                               las pruebas
+├── tools/                               las comprobaciones de CI compartidas y las herramientas del proyecto
+├── .github/                             flujo de CI y plantillas de issues y pull requests
+├── images/                              banner, icono y las dos imágenes de este README
+├── build.sh build.bat                   compilar con el flujo de proyecto compartido
+├── test.sh test.bat                     ejecutar las pruebas con el flujo compartido
+├── run.sh run.bat                       arrancar con el flujo de proyecto compartido
+├── armor.project.json                   manifiesto: versión, rol, madurez, comando de build
+├── CHANGELOG.md                         qué cambió en cada versión
+├── SECURITY.md SUPPORT.md LICENSE       política de seguridad, soporte y licencia
+├── LICENSE-GPL                          la licencia del código
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md   cómo contribuir y el código de conducta
+├── build-test.sh build-test.bat         ejecutar las pruebas con el flujo compartido
+└── .gitattributes .gitignore            ajustes de Git
 ```
 
 </details>

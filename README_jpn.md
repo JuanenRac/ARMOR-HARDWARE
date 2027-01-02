@@ -162,21 +162,22 @@ OpenSCAD が使える環境では各部品（レーダーのベースとカバ�
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                        筐体とそのモデルファイル
-├── docs/                                        このリポジトリのガイド
-├── tests/                                       テスト
-├── tools/                                       共通の CI チェックとプロジェクトツール
-├── .github/                                     CI ワークフローと Issue・Pull Request のテンプレート
-├── images/                                      バナー、アイコン、この README の 2 つの図
-├── build.sh build.bat                           共通のプロジェクトワークフローでビルド
-├── test.sh test.bat                             共通のワークフローでテストを実行
-├── run.sh run.bat                               共通のプロジェクトワークフローで起動
-├── armor.project.json                           マニフェスト：バージョン、役割、成熟度、ビルドコマンド
-├── CHANGELOG.md                                 各バージョンの変更点
-├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   セキュリティポリシー、サポート、ライセンス
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md           貢献方法と行動規範
-├── build-test.sh build-test.bat                 共通のワークフローでテストを実行
-└── .gitattributes .gitignore                    Git の設定
+├── scad/                                筐体とそのモデルファイル
+├── docs/                                このリポジトリのガイド
+├── tests/                               テスト
+├── tools/                               共通の CI チェックとプロジェクトツール
+├── .github/                             CI ワークフローと Issue・Pull Request のテンプレート
+├── images/                              バナー、アイコン、この README の 2 つの図
+├── build.sh build.bat                   共通のプロジェクトワークフローでビルド
+├── test.sh test.bat                     共通のワークフローでテストを実行
+├── run.sh run.bat                       共通のプロジェクトワークフローで起動
+├── armor.project.json                   マニフェスト：バージョン、役割、成熟度、ビルドコマンド
+├── CHANGELOG.md                         各バージョンの変更点
+├── SECURITY.md SUPPORT.md LICENSE       セキュリティポリシー、サポート、ライセンス
+├── LICENSE-GPL                          コードのライセンス
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md   貢献方法と行動規範
+├── build-test.sh build-test.bat         共通のワークフローでテストを実行
+└── .gitattributes .gitignore            Git の設定
 ```
 
 </details>

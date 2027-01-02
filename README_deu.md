@@ -162,21 +162,22 @@ OpenSCAD rendert jedes Teil auf einem Rechner, der es hat: Radarbasis und -decke
 
 ```text
 ARMOR-HARDWARE/
-├── scad/                                        die Gehäuse und ihre Modelldateien
-├── docs/                                        die Anleitungen dieses Repositorys
-├── tests/                                       die Tests
-├── tools/                                       die gemeinsamen CI-Prüfungen und Projektwerkzeuge
-├── .github/                                     CI-Workflow sowie Vorlagen für Issues und Pull Requests
-├── images/                                      Banner, Symbol und die zwei Bilder dieses READMEs
-├── build.sh build.bat                           Build über den gemeinsamen Projekt-Workflow
-├── test.sh test.bat                             Tests über den gemeinsamen Workflow ausführen
-├── run.sh run.bat                               Start über den gemeinsamen Projekt-Workflow
-├── armor.project.json                           Manifest: Version, Rolle, Reifegrad, Build-Befehl
-├── CHANGELOG.md                                 was sich in jeder Version geändert hat
-├── SECURITY.md SUPPORT.md LICENSE LICENSE-GPL   Sicherheitsrichtlinie, Support und Lizenz
-├── CONTRIBUTING.md CODE_OF_CONDUCT.md           Mitwirkung und Verhaltenskodex
-├── build-test.sh build-test.bat                 Tests über den gemeinsamen Workflow ausführen
-└── .gitattributes .gitignore                    Git-Einstellungen
+├── scad/                                die Gehäuse und ihre Modelldateien
+├── docs/                                die Anleitungen dieses Repositorys
+├── tests/                               die Tests
+├── tools/                               die gemeinsamen CI-Prüfungen und Projektwerkzeuge
+├── .github/                             CI-Workflow sowie Vorlagen für Issues und Pull Requests
+├── images/                              Banner, Symbol und die zwei Bilder dieses READMEs
+├── build.sh build.bat                   Build über den gemeinsamen Projekt-Workflow
+├── test.sh test.bat                     Tests über den gemeinsamen Workflow ausführen
+├── run.sh run.bat                       Start über den gemeinsamen Projekt-Workflow
+├── armor.project.json                   Manifest: Version, Rolle, Reifegrad, Build-Befehl
+├── CHANGELOG.md                         was sich in jeder Version geändert hat
+├── SECURITY.md SUPPORT.md LICENSE       Sicherheitsrichtlinie, Support und Lizenz
+├── LICENSE-GPL                          die Lizenz des Codes
+├── CONTRIBUTING.md CODE_OF_CONDUCT.md   Mitwirkung und Verhaltenskodex
+├── build-test.sh build-test.bat         Tests über den gemeinsamen Workflow ausführen
+└── .gitattributes .gitignore            Git-Einstellungen
 ```
 
 </details>
