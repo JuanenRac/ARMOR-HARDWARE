@@ -1,7 +1,7 @@
 <!-- =============================================================================
 ARMOR-HARDWARE
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-CERN-OHL-S-2.0 - see LICENSE
+CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ============================================================================= -->
 
 <p align="center">
@@ -24,9 +24,9 @@ CERN-OHL-S-2.0 - see LICENSE
 ### 筐体、電子部品、ベンチ受け入れマトリクス
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="CERN-OHL-S 2.0 and GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
-  <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-203%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-00E5FF.svg" alt="Maturity">
 </p>
@@ -45,11 +45,11 @@ CERN-OHL-S-2.0 - see LICENSE
 | 成熟度 | 機能する |
 | 役割 | 筐体、電子部品、ベンチ受け入れマトリクス（ファミリー：Hardware、親：ARMOR-NODE-RADAR） |
 | 技術 | OpenSCAD 2021.01+（CAD）、Python 3.11+（検査） |
-| テスト | 200 (`python -m unittest discover -s tests`) |
+| テスト | 203 (`python -m unittest discover -s tests`) |
 | 設計 | レーダー筐体と 3 つのノードプリセット（ソーラー、電気、アラーム）の箱 |
 | 動作環境 | OpenSCAD のある任意のコンピューター |
 | 実機での確認 | ベンチで筐体の印刷と計測を実施。ベンチ受入マトリクスは未記入です |
-| ライセンス | GPL-3.0-or-later |
+| ライセンス | CERN-OHL-S-2.0（設計）、GPL-3.0-or-later（コード） |
 
 **移動先：** [概要](#-概要) · [アーキテクチャ](#-アーキテクチャ) · [セキュリティ](#-セキュリティと安全) · [設定](#-設定) · [クイックスタート](#-クイックスタート) · [テスト](#-テスト) · [トラブルシューティング](#-トラブルシューティング) · [構成](#-リポジトリの構成) · [関連](#-関連プロジェクト)
 
@@ -62,7 +62,7 @@ CERN-OHL-S-2.0 - see LICENSE
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
 | ソフトウェア | 🟡 | レーダーの筐体と、太陽光・電気・警報ノード用のパラメトリックなボックスは OpenSCAD のソースです。レーダーのボックスは印刷できる出発点で、IP・RF・熱の等級ではありません。 |
-| テスト | 🟡 | 200 件のテストが通ります（`python -m unittest discover -s tests`）：ソース、箱のプリセット、モデルファイル、文書が引用する数値。箱はソースの `assert` でも検証されます。ベンチで筐体の印刷と測定も行いました。 |
+| テスト | 🟡 | 203 件のテストが通ります（`python -m unittest discover -s tests`）：ソース、箱のプリセット、モデルファイル、文書が引用する数値。箱はソースの `assert` でも検証されます。ベンチで筐体の印刷と測定も行いました。 |
 | ハードウェア | 🟠 | ベンチで筐体の印刷と実測を行いました。基板の寸法はデータシートに基づき、ベンチ受け入れマトリクスはまだどの行も記入していません。 |
 | ドキュメント | 🟢 | 8 言語、設計の入力条件、ベンチ受け入れマトリクスが書かれていて最新です。 |
 
@@ -124,12 +124,12 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-[検証の境界](docs/VALIDATION.md)を参照してください。想定しているハードウェアライセンスは CERN-OHL-S-2.0 で、設計を公開する前に全文を追加してください。
+[検証の境界](docs/VALIDATION.md)を参照してください。設計は CERN-OHL-S-2.0、コードは GPL-3.0-or-later でライセンスされています。
 
 ## 🧪 テスト
 
 ```powershell
-python -m unittest discover -s tests   # 200 tests (10 render the box with OpenSCAD and are skipped without it)
+python -m unittest discover -s tests   # 203 tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
 ```
 
@@ -139,6 +139,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | OpenSCAD でレンダリングした箱：各プリセットの各部品の寸法、変更したパラメータ、ソースの assert が拒否するもの（10 件は OpenSCAD が必要） |
 | `test_slicer_projects.py` | 11 | スライサープロジェクトとソースの照合：記録、外形、メッシュのケーブル穴とカバー厚 |
 | `test_measurement_record.py` | 12 | 記入済みの測定記録と、それに基づくベンチマトリクス（架空の行を使用） |
+| `test_licences.py` | 3 | 2 つのライセンスがどこでも同じように記されていること |
 
 OpenSCAD が使える環境では各部品（レーダーのベースとカバー、3 つのプリセットの箱と蓋）をレンダリングします。印刷した試作品は[ベンチ受け入れマトリクス](docs/BENCH_ACCEPTANCE.md)で評価します。
 
@@ -173,6 +174,7 @@ ARMOR-HARDWARE/
 ├── armor.project.json                   マニフェスト：バージョン、役割、成熟度、ビルドコマンド
 ├── CHANGELOG.md                         各バージョンの変更点
 ├── SECURITY.md SUPPORT.md LICENSE       セキュリティポリシー、サポート、ライセンス
+├── LICENSE-GPL                          コードのライセンス
 ├── CONTRIBUTING.md CODE_OF_CONDUCT.md   貢献方法と行動規範
 ├── build-test.sh build-test.bat         共通のワークフローでテストを実行
 └── .gitattributes .gitignore            Git の設定
@@ -186,7 +188,6 @@ ARMOR-HARDWARE/
 
 * ベンチで筐体の印刷と測定を行いました。基板サイズはデータシート由来で、ベンチ受け入れマトリクスはまだどの行も記入していません。
 * ESP32-S3-ETH-PoE 基板、PoE マグネティクス、PTC ヒーター、光センサー窓の立体はまだなく、タッチパネルには印刷した箱がありません（工場出荷時の筐体のままです）。
-* 設計に予定しているハードウェアライセンスは CERN-OHL-S-2.0 で、全文はまだリポジトリにありません。
 
 **今後**
 
@@ -246,4 +247,4 @@ README とテキストは、英語、スペイン語、フランス語、イタ�
 
 ## 📜 ライセンス
 
-GPL-3.0-or-later - [LICENSE](LICENSE) を参照してください。
+ハードウェア設計：CERN-OHL-S-2.0（[LICENSE](LICENSE)）。コード（ツール、テスト、スクリプト）：GPL-3.0-or-later（[LICENSE-GPL](LICENSE-GPL)）。

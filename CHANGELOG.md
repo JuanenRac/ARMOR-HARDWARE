@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Licences stated for what they cover: the hardware designs (`scad/`, the drawings and model files) are CERN-OHL-S-2.0 (`LICENSE`), the code (`tools/`, `tests/`, scripts) is GPL-3.0-or-later (`LICENSE-GPL`, new). The sources of the designs carry their licence; the manifest and the READMEs say the same. The geometry is unchanged.
+
 - **Tried on the bench:** the enclosures have been printed and measured; the README and the manifest say so (the bench acceptance matrix is still empty).
 - The test count in the READMEs matches the tests that run now.
 

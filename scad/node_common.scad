@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. Hardware design: see LICENSE.
 // ==========================================================
 // A.R.M.O.R - WHAT THE ENCLOSURES OF THE NODES SHARE
 // Included by node_box.scad (solar, electrical and alarm nodes) and by node_enclosure_radar.scad, so that a number two enclosures need to agree on is written once.

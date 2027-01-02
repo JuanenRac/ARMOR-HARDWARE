@@ -5,6 +5,10 @@
   "version": "0.3.3",
   "role": "Open hardware and parametric enclosure designs",
   "stack": "OpenSCAD",
+  "licenses": {
+    "hardware_designs": "CERN-OHL-S-2.0",
+    "code": "GPL-3.0-or-later"
+  },
   "technologies": [
     "OpenSCAD",
     "PoE",

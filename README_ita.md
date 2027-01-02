@@ -1,7 +1,7 @@
 <!-- =============================================================================
 ARMOR-HARDWARE
 Copyright (C) JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
-CERN-OHL-S-2.0 - see LICENSE
+CERN-OHL-S-2.0 (designs, see LICENSE), GPL-3.0-or-later (code, see LICENSE-GPL)
 ============================================================================= -->
 
 <p align="center">
@@ -24,9 +24,9 @@ CERN-OHL-S-2.0 - see LICENSE
 ### Contenitori, elettronica e matrice di accettazione da banco
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 o successiva">
+  <img src="https://img.shields.io/badge/License-CERN--OHL--S--2.0%20%2B%20GPL--3.0--or--later-blue.svg" alt="CERN-OHL-S 2.0 and GPL 3.0 or later">
   <img src="https://img.shields.io/badge/CAD-OpenSCAD-f9d72c.svg" alt="CAD">
-  <img src="https://img.shields.io/badge/Tests-200%20passing-2ea44f.svg" alt="Test">
+  <img src="https://img.shields.io/badge/Tests-203%20passing-2ea44f.svg" alt="Test">
   <img src="https://img.shields.io/badge/Version-0.3.3-0f6cbd.svg" alt="Versione">
   <img src="https://img.shields.io/badge/Maturity-functional-00E5FF.svg" alt="Maturità">
 </p>
@@ -45,11 +45,11 @@ CERN-OHL-S-2.0 - see LICENSE
 | Maturità | Funzionale |
 | Ruolo | Involucri, elettronica e la matrice di accettazione al banco (famiglia: Hardware, padre: ARMOR-NODE-RADAR) |
 | Tecnologia | OpenSCAD 2021.01+ (CAD), Python 3.11+ (verifiche) |
-| Test | 200 (`python -m unittest discover -s tests`) |
+| Test | 203 (`python -m unittest discover -s tests`) |
 | Progetti | L'involucro del radar e la scatola di 3 preset di nodo (solare, elettrico, allarme) |
 | Gira su | Qualsiasi computer con OpenSCAD |
 | Su hardware reale | Scatole stampate e misurate al banco; la matrice di accettazione non è compilata |
-| Licenza | GPL-3.0-or-later |
+| Licenza | CERN-OHL-S-2.0 (progetti), GPL-3.0-or-later (codice) |
 
 **Vai a:** [Panoramica](#-panoramica) · [Architettura](#-architettura) · [Sicurezza](#-sicurezza-e-protezione) · [Configurazione](#-configurazione) · [Avvio rapido](#-avvio-rapido) · [Test](#-test) · [Problemi](#-risoluzione-dei-problemi) · [Struttura](#-struttura-del-repository) · [Correlati](#-progetti-correlati)
 
@@ -62,7 +62,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Software | 🟡 | L'involucro del radar e la scatola parametrica dei nodi solare, elettrico e d'allarme sono sorgenti OpenSCAD; la scatola del radar è un punto di partenza stampabile, non una classificazione IP, RF o termica. |
-| Test | 🟡 | 200 test passano (`python -m unittest discover -s tests`): i sorgenti, i preset della scatola, i file di modello e i numeri citati dai documenti. Le scatole sono verificate anche dagli `assert` del loro sorgente; al banco sono state stampate e misurate delle scatole. |
+| Test | 🟡 | 203 test passano (`python -m unittest discover -s tests`): i sorgenti, i preset della scatola, i file di modello e i numeri citati dai documenti. Le scatole sono verificate anche dagli `assert` del loro sorgente; al banco sono state stampate e misurate delle scatole. |
 | Hardware | 🟠 | Scatole stampate e misurate al banco; le dimensioni delle schede vengono dai datasheet e nessuna riga della matrice di accettazione è ancora compilata. |
 | Documentazione | 🟢 | Otto lingue, i dati di progetto e la matrice di accettazione al banco sono scritti e aggiornati. |
 
@@ -124,12 +124,12 @@ python tools/export_models.py --out build/models   # every piece as STL and 3MF
 python tools/pinout.py --check   # docs/PINOUT.md against the firmware tables
 ```
 
-Vedi il [confine di validazione](docs/VALIDATION.md). La licenza hardware prevista è CERN-OHL-S-2.0; aggiungi il suo testo completo prima di pubblicare i progetti.
+Vedi il [confine di validazione](docs/VALIDATION.md). I progetti sono distribuiti con licenza CERN-OHL-S-2.0 e il codice con GPL-3.0-or-later.
 
 ## 🧪 Test
 
 ```powershell
-python -m unittest discover -s tests   # 200 tests (10 render the box with OpenSCAD and are skipped without it)
+python -m unittest discover -s tests   # 203 tests (10 render the box with OpenSCAD and are skipped without it)
 python -I tools/armor_ci_validate.py
 ```
 
@@ -139,6 +139,7 @@ python -I tools/armor_ci_validate.py
 | `test_parametric_render.py` | 12 | La scatola resa con OpenSCAD: la dimensione di ogni pezzo di ogni preset, un parametro cambiato e ciò che rifiutano gli assert del sorgente (10 richiedono OpenSCAD) |
 | `test_slicer_projects.py` | 11 | I progetti dello slicer contro i sorgenti: il registro, l'ingombro, il foro del cavo e lo spessore del coperchio delle loro mesh |
 | `test_measurement_record.py` | 12 | Un registro di misure compilato e la matrice al banco che vi si appoggia, con righe inventate |
+| `test_licences.py` | 3 | Le due licenze sono dette allo stesso modo ovunque |
 
 OpenSCAD è in grado di renderizzare ogni pezzo su una macchina che lo ha: base e coperchio del radar, scatola e coperchio dei tre preset. Nella [matrice di accettazione al banco](docs/BENCH_ACCEPTANCE.md) si giudica un prototipo stampato.
 
@@ -173,6 +174,7 @@ ARMOR-HARDWARE/
 ├── armor.project.json                   manifesto: versione, ruolo, maturità, comando di build
 ├── CHANGELOG.md                         cosa è cambiato in ogni versione
 ├── SECURITY.md SUPPORT.md LICENSE       politica di sicurezza, supporto e licenza
+├── LICENSE-GPL                          la licenza del codice
 ├── CONTRIBUTING.md CODE_OF_CONDUCT.md   come contribuire e il codice di condotta
 ├── build-test.sh build-test.bat         eseguire i test tramite il flusso condiviso
 └── .gitattributes .gitignore            impostazioni di Git
@@ -186,7 +188,6 @@ ARMOR-HARDWARE/
 
 * Scatole stampate e misurate al banco; le dimensioni delle schede vengono dai datasheet e nessuna riga della matrice di accettazione è ancora compilata.
 * Non ci sono ancora volumi per la scheda ESP32-S3-ETH-PoE, i magnetici PoE, il riscaldatore PTC né la finestra del sensore di luce; il pannello touch non ha una scatola stampata (conserva l'involucro di fabbrica).
-* La licenza hardware prevista per i progetti è CERN-OHL-S-2.0 e il suo testo completo non è ancora nel repository.
 
 **Prossimi passi**
 
@@ -246,4 +247,4 @@ Il README e i testi esistono in inglese, spagnolo, francese, italiano, tedesco, 
 
 ## 📜 LICENZA
 
-GPL-3.0-or-later - vedi [LICENSE](LICENSE).
+Progetti hardware: CERN-OHL-S-2.0, vedi [LICENSE](LICENSE). Codice (strumenti, test, script): GPL-3.0-or-later, vedi [LICENSE-GPL](LICENSE-GPL).

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: CERN-OHL-S-2.0
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. Hardware design: see LICENSE.
 // ==========================================================
 // A.R.M.O.R - PARAMETRIC BOX FOR THE NODES THAT ARE NOT THE RADAR
 // A screw-down box with a lid for the solar, electrical and alarm nodes: the walls, the posts for the board, the holes for the cables, a vent and a pocket for a tamper
